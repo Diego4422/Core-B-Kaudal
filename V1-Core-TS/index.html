@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080F1C">
+  <meta name="description" content="Kaudal Control es una aplicación demostrativa de control de caja con historial de ingresos y gastos en dólares.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <title>Kaudal Control | Flujo de caja</title>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-mark" viewBox="0 0 32 32">
+      <rect x="4" y="10" width="24" height="3.5" rx="1.5" transform="rotate(-18 16 11.75)" fill="#c7dcf5"/>
+      <rect x="4" y="21" width="24" height="3.5" rx="1.5" transform="rotate(-18 16 22.75)" fill="#7899c1"/>
+      <path d="m12 13 7 8.5" stroke="#c7dcf5" stroke-width="3.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-restore" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 3 6.7M3 5v7h7"/></symbol>
+    <symbol id="icon-income" viewBox="0 0 24 24"><path d="M6 18 18 6M9 6h9v9"/></symbol>
+    <symbol id="icon-expense" viewBox="0 0 24 24"><path d="M6 6l12 12M9 18h9V9"/></symbol>
+    <symbol id="icon-wallet" viewBox="0 0 24 24"><path d="M20 8V6a2 2 0 0 0-2-2H6a3 3 0 0 0 0 6h14a1 1 0 0 1 1 1v2m0 4v2a1 1 0 0 1-1 1H6a3 3 0 0 1-3-3V7m14 6h4v4h-4a2 2 0 0 1 0-4Z"/></symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></symbol>
+    <symbol id="icon-warning" viewBox="0 0 24 24"><path d="M10.3 4.7a2 2 0 0 1 3.4 0l7 12.3a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3zM12 9v4m0 4h.01"/></symbol>
+  </svg>
+
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="app-header">
+    <div class="shell header-inner">
+      <div class="identity">
+        <span class="brand-mark"><svg aria-hidden="true" width="28" height="28"><use href="#icon-mark"/></svg></span>
+        <span class="wordmark">Kaudal</span>
+        <span class="demo"><span aria-hidden="true"></span><span class="demo-full">Modo demostración</span><span class="demo-short" aria-hidden="true">Demo</span></span>
+      </div>
+      <div class="header-actions" id="header-actions" hidden>
+        <button class="button secondary header-restore" type="button" data-reset="examples"><svg class="icon" aria-hidden="true"><use href="#icon-restore"/></svg>Restaurar ejemplo</button>
+        <a class="button primary new-link" href="#registrar"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg><span class="new-full">Nuevo movimiento</span><span class="new-short">Nuevo</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell main" id="contenido" tabindex="-1">
+    <div class="page-title">
+      <div>
+        <h1>Control de caja</h1>
+        <p>Claridad en cada movimiento.</p>
+      </div>
+      <p class="currency-meta">Moneda <strong>USD</strong></p>
+    </div>
+
+    <noscript><p class="warning">Activa JavaScript para registrar y consultar movimientos en Kaudal.</p></noscript>
+    <section id="storage-panel" class="storage-panel warning" aria-labelledby="storage-heading" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#icon-warning"/></svg>
+      <div>
+        <h2 id="storage-heading">Almacenamiento local</h2>
+        <p id="storage-message" role="alert"></p>
+        <div class="storage-actions" id="recovery-actions" hidden>
+          <button class="button secondary" type="button" data-reset="examples">Restablecer con datos de ejemplo</button>
+          <button class="button secondary" type="button" data-reset="empty">Iniciar historial vacío</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary" aria-label="Resumen de todo el historial">
+      <article class="metric balance">
+        <div class="metric-top">
+          <h2>Balance neto acumulado</h2>
+          <svg class="icon metric-icon" aria-hidden="true"><use href="#icon-wallet"/></svg>
+        </div>
+        <p class="figure" id="balance">—</p>
+        <p class="metric-note" id="total-count">Todo el historial</p>
+      </article>
+      <article class="metric">
+        <div class="metric-top">
+          <h2>Ingresos</h2>
+          <svg class="icon metric-icon income" aria-hidden="true"><use href="#icon-income"/></svg>
+        </div>
+        <p class="figure income" id="income-total">—</p>
+        <p class="metric-note" id="income-count"></p>
+      </article>
+      <article class="metric">
+        <div class="metric-top">
+          <h2>Gastos</h2>
+          <svg class="icon metric-icon expense" aria-hidden="true"><use href="#icon-expense"/></svg>
+        </div>
+        <p class="figure expense" id="expense-total">—</p>
+        <p class="metric-note" id="expense-count"></p>
+      </article>
+    </section>
+
+    <div class="work-area">
+      <section class="panel entry" id="registrar" aria-labelledby="form-title">
+        <div class="panel-title">
+          <span class="section-icon"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></span>
+          <h2 id="form-title" tabindex="-1">Registrar movimiento</h2>
+        </div>
+        <form id="entry-form" novalidate>
+          <fieldset id="entry-fields" disabled>
+            <legend class="sr-only">Datos del movimiento</legend>
+            <fieldset class="type-field" id="type-field">
+              <legend>Tipo de movimiento</legend>
+              <div class="segments">
+                <label><input type="radio" name="type" value="income" checked><span><svg class="icon income" aria-hidden="true"><use href="#icon-income"/></svg>Ingreso</span></label>
+                <label><input type="radio" name="type" value="expense"><span><svg class="icon expense" aria-hidden="true"><use href="#icon-expense"/></svg>Gasto</span></label>
+              </div>
+              <p class="field-error" id="type-error" hidden></p>
+            </fieldset>
+
+            <div class="field">
+              <label for="amount">Monto <span class="label-note">(USD)</span></label>
+              <div class="money-field"><span aria-hidden="true">$</span><input id="amount" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" required aria-describedby="amount-error"></div>
+              <p class="field-error" id="amount-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="category">Categoría</label>
+              <select id="category" required aria-describedby="category-error"><option value="">Selecciona una categoría</option></select>
+              <p class="field-error" id="category-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="description">Descripción</label>
+              <input id="description" type="text" minlength="3" maxlength="120" autocomplete="off" placeholder="Ej. Venta de equipos" required aria-describedby="description-error">
+              <p class="field-error" id="description-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="date">Fecha</label>
+              <input id="date" type="date" required aria-describedby="date-error">
+              <p class="field-error" id="date-error" hidden></p>
+            </div>
+
+            <button class="button primary submit" type="submit">Guardar movimiento</button>
+          </fieldset>
+          <p class="notice error" id="form-error" role="alert"></p>
+          <p class="notice" id="form-status" role="status"></p>
+        </form>
+      </section>
+
+      <section class="panel history" aria-labelledby="history-title">
+        <div class="panel-title history-title">
+          <span class="section-icon"><svg class="icon" aria-hidden="true"><use href="#icon-list"/></svg></span>
+          <h2 id="history-title" tabindex="-1">Historial de movimientos</h2>
+        </div>
+        <fieldset class="filters" id="filters" disabled>
+          <legend class="sr-only">Filtrar movimientos</legend>
+          <div class="field search">
+            <label for="search">Buscar</label>
+            <div class="search-field"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><input type="search" id="search" placeholder="Descripción o categoría" autocomplete="off" aria-controls="history-table"></div>
+          </div>
+          <div class="field">
+            <label for="filter-type">Tipo</label>
+            <select id="filter-type" aria-controls="history-table"><option value="">Todos los tipos</option><option value="income">Ingresos</option><option value="expense">Gastos</option></select>
+          </div>
+          <div class="field">
+            <label for="filter-category">Categoría</label>
+            <select id="filter-category" aria-controls="history-table"><option value="">Todas</option></select>
+          </div>
+        </fieldset>
+        <div class="history-meta">
+          <p id="history-result" role="status"></p>
+          <button id="clear-filters" class="text-button" type="button" hidden>Limpiar filtros</button>
+        </div>
+
+        <table id="history-table" aria-labelledby="history-title" hidden>
+          <thead><tr><th scope="col">Fecha</th><th scope="col">Movimiento</th><th scope="col" class="amount-heading">Monto (USD)</th><th scope="col"><span class="sr-only">Acciones</span></th></tr></thead>
+          <tbody id="history-rows"></tbody>
+        </table>
+        <div id="history-empty" class="empty" hidden>
+          <span class="section-icon"><svg class="icon" aria-hidden="true"><use href="#icon-list"/></svg></span>
+          <h3 id="empty-title">Todavía no hay movimientos</h3>
+          <p id="empty-description"></p>
+        </div>
+        <p class="notice" id="history-status" role="status"></p>
+      </section>
+    </div>
+    <div class="mobile-tools" id="mobile-tools" hidden>
+      <button class="button secondary" type="button" data-reset="examples"><svg class="icon" aria-hidden="true"><use href="#icon-restore"/></svg>Restaurar ejemplo</button>
+    </div>
+  </main>
+
+  <template id="movement-row">
+    <tr>
+      <td class="row-date"><span class="mobile-category" aria-hidden="true"></span></td>
+      <td class="row-details"><strong class="description"></strong><span class="category-tag"></span></td>
+      <td class="row-amount"><span class="sr-only row-type"></span><span class="row-value"></span></td>
+      <td class="row-action"><button class="icon-button delete" type="button" title="Eliminar movimiento"><svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg></button></td>
+    </tr>
+  </template>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-description">
+    <div class="dialog-inner">
+      <div class="section-icon"><svg class="icon" aria-hidden="true"><use href="#icon-warning"/></svg></div>
+      <h2 id="confirm-title">Confirmar cambio</h2>
+      <p id="confirm-description"></p>
+      <div class="dialog-actions">
+        <button id="confirm-cancel" class="button secondary" type="button" autofocus>Cancelar</button>
+        <button id="confirm-apply" class="button primary" type="button"></button>
+      </div>
+    </div>
+  </dialog>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

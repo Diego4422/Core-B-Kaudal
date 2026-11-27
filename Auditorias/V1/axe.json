@@ -1,0 +1,1545 @@
+[
+  {
+    "ancho": 390,
+    "estado": "inicio",
+    "version": "4.14.0",
+    "aprobadas": 27,
+    "infracciones": [],
+    "revision_manual": [
+      {
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<h2>Balance neto acumulado</h2>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".balance > .metric-top > h2"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "3:1",
+                  "fgColor": null,
+                  "fontSize": "21.0pt (28px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"figure\" id=\"balance\">$4,820.50</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#balance"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"metric-note\" id=\"total-count\">8 movimientos registrados</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#total-count"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"category\" required=\"\" aria-describedby=\"category-error\"><option value=\"\">Selecciona una categoría</option><option value=\"sales\">Ventas</option><option value=\"services\">Servicios</option><option value=\"investments\">Rendimientos</option><option value=\"other\">Otros</option></select>",
+                    "target": [
+                      "#category"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"category\" required=\"\" aria-describedby=\"category-error\"><option value=\"\">Selecciona una categoría</option><option value=\"sales\">Ventas</option><option value=\"services\">Servicios</option><option value=\"investments\">Rendimientos</option><option value=\"other\">Otros</option></select>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#category"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"filter-type\" aria-controls=\"history-table\"><option value=\"\">Todos los tipos</option><option value=\"income\">Ingresos</option><option value=\"expense\">Gastos</option></select>",
+                    "target": [
+                      "#filter-type"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"filter-type\" aria-controls=\"history-table\"><option value=\"\">Todos los tipos</option><option value=\"income\">Ingresos</option><option value=\"expense\">Gastos</option></select>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#filter-type"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"filter-category\" aria-controls=\"history-table\">",
+                    "target": [
+                      "#filter-category"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"filter-category\" aria-controls=\"history-table\">",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#filter-category"
+            ]
+          }
+        ],
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ]
+      }
+    ]
+  },
+  {
+    "ancho": 390,
+    "estado": "error",
+    "version": "4.14.0",
+    "aprobadas": 27,
+    "infracciones": [],
+    "revision_manual": [
+      {
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<h2>Balance neto acumulado</h2>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".balance > .metric-top > h2"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "3:1",
+                  "fgColor": null,
+                  "fontSize": "21.0pt (28px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"figure\" id=\"balance\">$4,820.50</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#balance"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"metric-note\" id=\"total-count\">8 movimientos registrados</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#total-count"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"category\" required=\"\" aria-describedby=\"category-error\" aria-invalid=\"true\">",
+                    "target": [
+                      "#category"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"category\" required=\"\" aria-describedby=\"category-error\" aria-invalid=\"true\">",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#category"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"filter-type\" aria-controls=\"history-table\"><option value=\"\">Todos los tipos</option><option value=\"income\">Ingresos</option><option value=\"expense\">Gastos</option></select>",
+                    "target": [
+                      "#filter-type"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"filter-type\" aria-controls=\"history-table\"><option value=\"\">Todos los tipos</option><option value=\"income\">Ingresos</option><option value=\"expense\">Gastos</option></select>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#filter-type"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"filter-category\" aria-controls=\"history-table\">",
+                    "target": [
+                      "#filter-category"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"filter-category\" aria-controls=\"history-table\">",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#filter-category"
+            ]
+          }
+        ],
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ]
+      }
+    ]
+  },
+  {
+    "ancho": 390,
+    "estado": "confirmación",
+    "version": "4.14.0",
+    "aprobadas": 13,
+    "infracciones": [],
+    "revision_manual": [
+      {
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "elmPartiallyObscuring",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because it partially overlaps other elements",
+                "relatedNodes": []
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+            "html": "<p id=\"confirm-description\">Se quitará «Venta de equipos de oficina» del historial.</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#confirm-description"
+            ]
+          }
+        ],
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ]
+      }
+    ]
+  },
+  {
+    "ancho": 390,
+    "estado": "almacenamiento dañado",
+    "version": "4.14.0",
+    "aprobadas": 25,
+    "infracciones": [],
+    "revision_manual": [
+      {
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<h2>Balance neto acumulado</h2>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".balance > .metric-top > h2"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "3:1",
+                  "fgColor": null,
+                  "fontSize": "21.0pt (28px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"figure\" id=\"balance\">$0.00</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#balance"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"metric-note\" id=\"total-count\">0 movimientos registrados</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#total-count"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"category\" required=\"\" aria-describedby=\"category-error\"><option value=\"\">Selecciona una categoría</option><option value=\"sales\">Ventas</option><option value=\"services\">Servicios</option><option value=\"investments\">Rendimientos</option><option value=\"other\">Otros</option></select>",
+                    "target": [
+                      "#category"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"category\" required=\"\" aria-describedby=\"category-error\"><option value=\"\">Selecciona una categoría</option><option value=\"sales\">Ventas</option><option value=\"services\">Servicios</option><option value=\"investments\">Rendimientos</option><option value=\"other\">Otros</option></select>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#category"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"filter-type\" aria-controls=\"history-table\"><option value=\"\">Todos los tipos</option><option value=\"income\">Ingresos</option><option value=\"expense\">Gastos</option></select>",
+                    "target": [
+                      "#filter-type"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"filter-type\" aria-controls=\"history-table\"><option value=\"\">Todos los tipos</option><option value=\"income\">Ingresos</option><option value=\"expense\">Gastos</option></select>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#filter-type"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"filter-category\" aria-controls=\"history-table\">",
+                    "target": [
+                      "#filter-category"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"filter-category\" aria-controls=\"history-table\">",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#filter-category"
+            ]
+          }
+        ],
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ]
+      }
+    ]
+  },
+  {
+    "ancho": 1440,
+    "estado": "inicio",
+    "version": "4.14.0",
+    "aprobadas": 27,
+    "infracciones": [],
+    "revision_manual": [
+      {
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<h2>Balance neto acumulado</h2>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".balance > .metric-top > h2"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "3:1",
+                  "fgColor": null,
+                  "fontSize": "30.0pt (40px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"figure\" id=\"balance\">$4,820.50</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#balance"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"metric-note\" id=\"total-count\">8 movimientos registrados</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#total-count"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"category\" required=\"\" aria-describedby=\"category-error\"><option value=\"\">Selecciona una categoría</option><option value=\"sales\">Ventas</option><option value=\"services\">Servicios</option><option value=\"investments\">Rendimientos</option><option value=\"other\">Otros</option></select>",
+                    "target": [
+                      "#category"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"category\" required=\"\" aria-describedby=\"category-error\"><option value=\"\">Selecciona una categoría</option><option value=\"sales\">Ventas</option><option value=\"services\">Servicios</option><option value=\"investments\">Rendimientos</option><option value=\"other\">Otros</option></select>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#category"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"filter-type\" aria-controls=\"history-table\"><option value=\"\">Todos los tipos</option><option value=\"income\">Ingresos</option><option value=\"expense\">Gastos</option></select>",
+                    "target": [
+                      "#filter-type"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"filter-type\" aria-controls=\"history-table\"><option value=\"\">Todos los tipos</option><option value=\"income\">Ingresos</option><option value=\"expense\">Gastos</option></select>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#filter-type"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"filter-category\" aria-controls=\"history-table\">",
+                    "target": [
+                      "#filter-category"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"filter-category\" aria-controls=\"history-table\">",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#filter-category"
+            ]
+          }
+        ],
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ]
+      }
+    ]
+  },
+  {
+    "ancho": 1440,
+    "estado": "error",
+    "version": "4.14.0",
+    "aprobadas": 27,
+    "infracciones": [],
+    "revision_manual": [
+      {
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<h2>Balance neto acumulado</h2>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".balance > .metric-top > h2"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "3:1",
+                  "fgColor": null,
+                  "fontSize": "30.0pt (40px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"figure\" id=\"balance\">$4,820.50</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#balance"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"metric-note\" id=\"total-count\">8 movimientos registrados</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#total-count"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"category\" required=\"\" aria-describedby=\"category-error\" aria-invalid=\"true\">",
+                    "target": [
+                      "#category"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"category\" required=\"\" aria-describedby=\"category-error\" aria-invalid=\"true\">",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#category"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"filter-type\" aria-controls=\"history-table\"><option value=\"\">Todos los tipos</option><option value=\"income\">Ingresos</option><option value=\"expense\">Gastos</option></select>",
+                    "target": [
+                      "#filter-type"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"filter-type\" aria-controls=\"history-table\"><option value=\"\">Todos los tipos</option><option value=\"income\">Ingresos</option><option value=\"expense\">Gastos</option></select>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#filter-type"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"filter-category\" aria-controls=\"history-table\">",
+                    "target": [
+                      "#filter-category"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"filter-category\" aria-controls=\"history-table\">",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#filter-category"
+            ]
+          }
+        ],
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ]
+      }
+    ]
+  },
+  {
+    "ancho": 1440,
+    "estado": "confirmación",
+    "version": "4.14.0",
+    "aprobadas": 13,
+    "infracciones": [],
+    "revision_manual": []
+  },
+  {
+    "ancho": 1440,
+    "estado": "almacenamiento dañado",
+    "version": "4.14.0",
+    "aprobadas": 25,
+    "infracciones": [],
+    "revision_manual": [
+      {
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<h2>Balance neto acumulado</h2>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".balance > .metric-top > h2"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "3:1",
+                  "fgColor": null,
+                  "fontSize": "30.0pt (40px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"figure\" id=\"balance\">$0.00</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#balance"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"metric-note\" id=\"total-count\">0 movimientos registrados</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#total-count"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"category\" required=\"\" aria-describedby=\"category-error\"><option value=\"\">Selecciona una categoría</option><option value=\"sales\">Ventas</option><option value=\"services\">Servicios</option><option value=\"investments\">Rendimientos</option><option value=\"other\">Otros</option></select>",
+                    "target": [
+                      "#category"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"category\" required=\"\" aria-describedby=\"category-error\"><option value=\"\">Selecciona una categoría</option><option value=\"sales\">Ventas</option><option value=\"services\">Servicios</option><option value=\"investments\">Rendimientos</option><option value=\"other\">Otros</option></select>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#category"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"filter-type\" aria-controls=\"history-table\"><option value=\"\">Todos los tipos</option><option value=\"income\">Ingresos</option><option value=\"expense\">Gastos</option></select>",
+                    "target": [
+                      "#filter-type"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"filter-type\" aria-controls=\"history-table\"><option value=\"\">Todos los tipos</option><option value=\"income\">Ingresos</option><option value=\"expense\">Gastos</option></select>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#filter-type"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"filter-category\" aria-controls=\"history-table\">",
+                    "target": [
+                      "#filter-category"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"filter-category\" aria-controls=\"history-table\">",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#filter-category"
+            ]
+          }
+        ],
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ]
+      }
+    ]
+  }
+]

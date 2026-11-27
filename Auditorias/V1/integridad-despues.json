@@ -1,0 +1,23 @@
+{
+  "Core-A-Vertice": {
+    "head": "c739e5e67a1be376c8cbe271cf0621d12b173055",
+    "status": "## main...origin/main",
+    "refs": "c93db4fd5e3595067a04fb8a3f7db2d9ab0cdec85669a3eea4e97c61b5b65553",
+    "archivos": 129,
+    "sha256": "6a5175299903658073ccc289ba568f4599c0bad66a9ab7cad1aa213dda839380"
+  },
+  "sazon-de-lima": {
+    "head": "5c6937722c3b57b8bc7dccf5ae6b1601a0d21ee6",
+    "status": "## main...origin/main",
+    "refs": "16787b16fcede334562f6857036413b3c37ac46c3107f9ee6b3db28d6c3e8749",
+    "archivos": 44,
+    "sha256": "317bf2a6cf2a0c00e6a46f09417496d9d25dcd2090607116efefa9e5f03eae02"
+  },
+  "DCR-Web-Studio": {
+    "head": "9ce4df6eb63ebbe6e8ecc74a88aa7151c2dfa304",
+    "status": "## main",
+    "refs": "d5d1c0a08f8b57f91e09c6b69aa92baa3df1079de21d591c50f6a40cd0b01fd1",
+    "archivos": 31,
+    "sha256": "850a6f1ff81f84999153dae72ab6a8ee2739c376515804e073f50a9c8a3a2f9c"
+  }
+}

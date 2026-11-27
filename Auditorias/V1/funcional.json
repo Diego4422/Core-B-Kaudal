@@ -1,0 +1,154 @@
+{
+  "url": "http://127.0.0.1:8770/",
+  "chromium": "157.0.8103.78",
+  "responsive": [
+    {
+      "cards": 8,
+      "client": 320,
+      "font": "16px",
+      "outside": [],
+      "rowDisplay": "grid",
+      "scroll": 320,
+      "width": 320
+    },
+    {
+      "cards": 8,
+      "client": 375,
+      "font": "16px",
+      "outside": [],
+      "rowDisplay": "grid",
+      "scroll": 375,
+      "width": 375
+    },
+    {
+      "cards": 8,
+      "client": 390,
+      "font": "16px",
+      "outside": [],
+      "rowDisplay": "grid",
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "cards": 8,
+      "client": 430,
+      "font": "16px",
+      "outside": [],
+      "rowDisplay": "grid",
+      "scroll": 430,
+      "width": 430
+    },
+    {
+      "cards": 8,
+      "client": 768,
+      "font": "16px",
+      "outside": [],
+      "rowDisplay": "table-row",
+      "scroll": 768,
+      "width": 768
+    },
+    {
+      "cards": 8,
+      "client": 1024,
+      "font": "16px",
+      "outside": [],
+      "rowDisplay": "table-row",
+      "scroll": 1024,
+      "width": 1024
+    },
+    {
+      "cards": 8,
+      "client": 1280,
+      "font": "16px",
+      "outside": [],
+      "rowDisplay": "table-row",
+      "scroll": 1280,
+      "width": 1280
+    },
+    {
+      "cards": 8,
+      "client": 1440,
+      "font": "16px",
+      "outside": [],
+      "rowDisplay": "table-row",
+      "scroll": 1440,
+      "width": 1440
+    }
+  ],
+  "ampliacion": [
+    {
+      "cards": 8,
+      "client": 320,
+      "font": "24px",
+      "outside": [],
+      "rowDisplay": "grid",
+      "scroll": 320,
+      "width": 320,
+      "zoom": 150
+    },
+    {
+      "cards": 8,
+      "client": 320,
+      "font": "32px",
+      "outside": [],
+      "rowDisplay": "grid",
+      "scroll": 320,
+      "width": 320,
+      "zoom": 200
+    },
+    {
+      "cards": 8,
+      "client": 390,
+      "font": "24px",
+      "outside": [],
+      "rowDisplay": "grid",
+      "scroll": 390,
+      "width": 390,
+      "zoom": 150
+    },
+    {
+      "cards": 8,
+      "client": 390,
+      "font": "32px",
+      "outside": [],
+      "rowDisplay": "grid",
+      "scroll": 390,
+      "width": 390,
+      "zoom": 200
+    },
+    {
+      "cards": 8,
+      "client": 1280,
+      "font": "24px",
+      "outside": [],
+      "rowDisplay": "table-row",
+      "scroll": 1280,
+      "width": 1280,
+      "zoom": 150
+    },
+    {
+      "cards": 8,
+      "client": 1280,
+      "font": "32px",
+      "outside": [],
+      "rowDisplay": "table-row",
+      "scroll": 1280,
+      "width": 1280,
+      "zoom": 200
+    }
+  ],
+  "teclado_foco": true,
+  "validar_campos": true,
+  "registro_y_recarga": true,
+  "borrado_confirmado": true,
+  "filtro_y_neto_separado": true,
+  "texto_seguro": true,
+  "corrupto_conservado": true,
+  "inicio_vacio_confirmado": true,
+  "restaurar_confirmado": true,
+  "cuota": true,
+  "bloqueo_lectura": true,
+  "inter_local": true,
+  "peticiones_externas": [],
+  "errores_consola": []
+}

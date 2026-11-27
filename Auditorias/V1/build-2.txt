@@ -1,0 +1,13 @@
+npm notice run kaudal-control@1.0.0 build
+npm notice run vite build
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 112 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          11.67 kB │ gzip:  3.09 kB
+dist/assets/inter-latin-Dx4kXJAl.woff2   48.25 kB
+dist/assets/index-Z7VdioG9.css           13.16 kB │ gzip:  3.66 kB
+dist/assets/index-CcjIqc70.js           100.62 kB │ gzip: 30.14 kB
+
+✓ built in 158ms

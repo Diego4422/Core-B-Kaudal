@@ -1,0 +1,82 @@
+{
+  "metodo": "Luminancia relativa WCAG aplicada a los tokens sRGB. Para la cota más clara del balance se compone el acento de mayor opacidad (17 %) sobre la superficie más clara. Los dos anillos ocupan tramos disjuntos de un solo degradado radial.",
+  "resultados": [
+    {
+      "elemento": "Balance: rótulo",
+      "primer_plano": "accent-secondary",
+      "fondo": "balance-cota-clara",
+      "ratio": 4.79,
+      "minimo": 4.5
+    },
+    {
+      "elemento": "Balance: cifra",
+      "primer_plano": "text-primary",
+      "fondo": "balance-cota-clara",
+      "ratio": 10.12,
+      "minimo": 4.5
+    },
+    {
+      "elemento": "Balance: número de movimientos",
+      "primer_plano": "text-secondary",
+      "fondo": "balance-cota-clara",
+      "ratio": 5.56,
+      "minimo": 4.5
+    },
+    {
+      "elemento": "Select: texto",
+      "primer_plano": "text-primary",
+      "fondo": "bg-canvas",
+      "ratio": 17.84,
+      "minimo": 4.5
+    },
+    {
+      "elemento": "Select: icono",
+      "primer_plano": "accent-primary",
+      "fondo": "bg-canvas",
+      "ratio": 13.68,
+      "minimo": 3
+    },
+    {
+      "elemento": "Controles: borde en panel",
+      "primer_plano": "border-control",
+      "fondo": "bg-surface",
+      "ratio": 4.62,
+      "minimo": 3
+    },
+    {
+      "elemento": "Controles: borde en modal",
+      "primer_plano": "border-control",
+      "fondo": "bg-elevated",
+      "ratio": 3.85,
+      "minimo": 3
+    },
+    {
+      "elemento": "Modal: descripción",
+      "primer_plano": "text-secondary",
+      "fondo": "bg-elevated",
+      "ratio": 7.27,
+      "minimo": 4.5
+    },
+    {
+      "elemento": "Formulario: error",
+      "primer_plano": "status-expense",
+      "fondo": "bg-surface",
+      "ratio": 6.18,
+      "minimo": 4.5
+    },
+    {
+      "elemento": "Almacenamiento: alerta",
+      "primer_plano": "status-warning",
+      "fondo": "bg-surface",
+      "ratio": 10.23,
+      "minimo": 4.5
+    },
+    {
+      "elemento": "CTA: etiqueta",
+      "primer_plano": "bg-canvas",
+      "fondo": "accent-primary",
+      "ratio": 13.68,
+      "minimo": 4.5
+    }
+  ]
+}
