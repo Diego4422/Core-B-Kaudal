@@ -4,7 +4,7 @@ import { dateDaysAgo, formatLocalDate, getLocalTodayIso, isCalendarDate } from '
 import { sortTransactions, summarize } from '../src/domain/calculations';
 import { emptyFilters, filterTransactions, hasFilters } from '../src/domain/filters';
 import { createExamples } from '../src/domain/examples';
-import { createFormSchema, createStorageSchema, createTransactionSchema } from '../src/schemas/transaction.schema';
+import { createFormSchema, storageSchema, createTransactionSchema } from '../src/schemas/transaction.schema';
 import { formInput, now, record, today } from './fixtures';
 
 describe('Céntimos y representación USD', () => {
@@ -71,7 +71,7 @@ describe('Fechas locales y validez de registros', () => {
   it('genera ocho ejemplos en fechas calendario válidas aunque inicialice a principios de año', () => {
     const seeded = createExamples(new Date(2027, 0, 1, 0, 5));
     expect(seeded).toHaveLength(8);
-    expect(createStorageSchema('2027-01-01').safeParse({ schemaVersion: 1, transactions: seeded }).success).toBe(true);
+    expect(storageSchema.safeParse({ schemaVersion: 1, transactions: seeded }).success).toBe(true);
     expect(seeded[0].date).toBe('2027-01-01');
     expect(seeded[7].date).toBe('2026-12-20');
     expect(summarize(seeded)).toEqual({ income: 745000, expense: 262950, net: 482050, incomeCount: 4, expenseCount: 4 });
@@ -99,7 +99,7 @@ describe('Colección, filtros y saldos seguros', () => {
     const first = record();
     const duplicate = record(2, { id: first.id.toUpperCase() });
     expect(() => summarize([first, duplicate])).toThrow('duplicados');
-    expect(createStorageSchema(today).safeParse({ schemaVersion: 1, transactions: [first, duplicate] }).success).toBe(false);
+    expect(storageSchema.safeParse({ schemaVersion: 1, transactions: [first, duplicate] }).success).toBe(false);
   });
 
   it('acepta el límite acumulado exacto y rechaza un céntimo más incluso con compensación', () => {
@@ -110,7 +110,7 @@ describe('Colección, filtros y saldos seguros', () => {
     expect(summarize(entries).net).toBe(MAX_TOTAL_CENTS - 2 * remainder);
     const excessive = [...entries, record(count + 1, { amountCents: 1, type: 'expense', category: 'other' })];
     expect(() => summarize(excessive)).toThrow('límite seguro');
-    expect(createStorageSchema(today).safeParse({ schemaVersion: 1, transactions: excessive }).success).toBe(false);
+    expect(storageSchema.safeParse({ schemaVersion: 1, transactions: excessive }).success).toBe(false);
   });
 
   it('combina filtros y calcula su subtotal sin tocar el saldo de origen', () => {

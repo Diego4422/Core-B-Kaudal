@@ -30,13 +30,14 @@ npm run preview
 
 - Registro y eliminación confirmada de movimientos. Búsqueda por descripción o categoría, filtros combinables y neto filtrado independiente del balance global.
 - Importes en céntimos enteros y validación de fechas locales, categorías, identificadores y límites acumulados.
-- Historial persistente en el navegador. Si los datos guardados están dañados, Kaudal protege el original y permite trabajar temporalmente hasta que el usuario confirme el reemplazo.
+- Historial persistente en el navegador. Si el historial está dañado o la lectura inicial falla, Kaudal protege el original y permite trabajar temporalmente. El reemplazo requiere confirmación y vuelve a comprobar el contenido antes de escribir.
 - Interfaz y navegación por teclado, con tabla en escritorio y tarjetas en móvil.
 
 ## Documentación y evidencias
 
 - [Aplicación V1 y comandos](V1-Core-TS/README.md)
 - [Arquitectura y decisiones](Documentacion/arquitectura-v1.md)
-- [Auditoría V1 y capturas](Auditorias/V1/README.md)
+- [Cierre técnico 020-C](Auditorias/V1/Cierre-020-C/README.md)
+- [Auditoría visual inicial y capturas](Auditorias/V1/README.md)
 
-El proyecto se preparó para revisión local. Usa datos ficticios y almacenamiento del navegador por origen. El historial queda en el dispositivo y las sesiones abiertas en distintas pestañas no se sincronizan. Inter se incluye bajo [SIL Open Font License 1.1](V1-Core-TS/src/styles/fonts/OFL-Inter.txt).
+El proyecto se preparó para revisión local. Usa datos ficticios y almacenamiento del navegador por origen. El historial queda en el dispositivo. Si otra pestaña modifica el contenido guardado, Kaudal rechaza la escritura desactualizada y pide recargar. Esta comprobación es optimista y puede haber una carrera entre la comparación y la escritura. Inter se incluye bajo [SIL Open Font License 1.1](V1-Core-TS/src/styles/fonts/OFL-Inter.txt).

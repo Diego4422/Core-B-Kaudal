@@ -1,5 +1,7 @@
 # Evidencias · Kaudal Control V1
 
+Evidencias de la construcción inicial. Consulta el [cierre técnico 020-C](Cierre-020-C/README.md) para la validación de las correcciones de persistencia.
+
 Compilación de producción servida en `http://127.0.0.1:8770/`, verificada con Node 26.13.1, npm 12.2.3 y Chromium 157.0.8103.78.
 
 | Comprobación | Resultado | Evidencia |

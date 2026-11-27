@@ -8,7 +8,7 @@ import time
 from urllib.request import Request, urlopen
 
 parser = argparse.ArgumentParser()
-parser.add_argument('suite', choices=['funcional', 'axe'])
+parser.add_argument('suite', choices=['funcional', 'axe', 'persistencia', 'axe-cierre'])
 parser.add_argument('--url', default='http://127.0.0.1:8770/')
 parser.add_argument('--driver', default='http://127.0.0.1:9520')
 parser.add_argument('--chromium', default='/usr/bin/chromium')
@@ -276,7 +276,7 @@ def functional():
           Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Bloqueado','SecurityError')}});
         """})
         browser.go()
-        assert 'no disponible' in content(browser, '#storage-message')
+        assert 'No se pudo leer' in content(browser, '#storage-message')
         add(browser)
         assert 'solo en memoria' in content(browser, '#form-status')
         assert content(browser, '#balance')=='$120.53'
@@ -322,4 +322,227 @@ def accessibility():
     print('Axe sin infracciones en', len(reports), 'estados.')
 
 
-{'funcional':functional,'axe':accessibility}[args.suite]()
+def storage_raw(browser):
+    return browser.js('return localStorage.getItem(arguments[0])', key)
+
+
+def document_override(browser, source):
+    return browser.cdp('Page.addScriptToEvaluateOnNewDocument', {'source': source})['identifier']
+
+
+def notice_layout(browser, state, widths):
+    results = []
+    for width in widths:
+        browser.viewport(width, 900)
+        for scale in ([100, 200] if width == 320 else [100]):
+            browser.js('document.documentElement.style.fontSize = arguments[0]', f'{scale}%')
+            sizes = browser.js("""const limit=document.documentElement.clientWidth;
+                const warning=document.querySelector('#storage-panel');
+                const outside=[warning,...warning.querySelectorAll('h2,p,button')].filter(node => {
+                    const box=node.getBoundingClientRect();
+                    return box.width && (box.left < -1 || box.right > limit+1 || node.scrollWidth>node.clientWidth+1);
+                }).map(node=>node.id || node.tagName);
+                return [limit,document.documentElement.scrollWidth,outside,!warning.hidden];""")
+            assert sizes[0] == sizes[1] and not sizes[2] and sizes[3], (state, width, scale, sizes)
+            results.append({'estado':state, 'ancho':width, 'texto_pct':scale, 'sin_desbordamiento':True})
+    browser.js("document.documentElement.style.fontSize = ''")
+    return results
+
+
+def open_shared_tab(browser):
+    return browser.post('/window/new', {'type':'tab'})['handle']
+
+
+def switch(browser, handle):
+    browser.post('/window', {'handle':handle})
+
+
+def protect_unreadable(browser, original):
+    browser.js('localStorage.setItem(arguments[0],arguments[1])', key, original)
+    token = document_override(browser, """const get=Storage.prototype.getItem, put=Storage.prototype.setItem;
+      window.testBlocked=true; window.testWrites=0; window.testQuota=false;
+      Storage.prototype.getItem=function(k){
+        if (k==='kaudal_v1_data' && window.testBlocked) throw new DOMException('Bloqueado','SecurityError');
+        return get.call(this,k);
+      };
+      Storage.prototype.setItem=function(k,v){
+        if (k==='kaudal_v1_data') {
+          window.testWrites++;
+          if(window.testQuota) throw new DOMException('Cuota','QuotaExceededError');
+        }
+        put.call(this,k,v);
+      };""")
+    browser.go()
+    return token
+
+
+def persistence_regressions():
+    report = {'url':args.url, 'avisos_responsive':[]}
+    with Browser() as browser:
+        browser.viewport(390)
+        browser.go()
+        report['chromium'] = browser.version
+        history = json.loads(storage_raw(browser))
+        history['transactions'] = history['transactions'][:3]
+        original = json.dumps(history, ensure_ascii=False)
+        token = protect_unreadable(browser, original)
+        assert 'No se pudo leer' in content(browser, '#storage-message')
+        assert 'dañados' not in content(browser, '#storage-message')
+        assert content(browser, '#balance')=='$0.00'
+        browser.js('window.testBlocked=false')
+        add(browser, description='Movimiento temporal de prueba')
+        assert 'solo en memoria' in content(browser, '#form-status')
+        assert content(browser, '#balance')=='$120.53'
+        assert storage_raw(browser)==original
+        assert browser.js('return window.testWrites')==0
+        report['avisos_responsive'] += notice_layout(browser, 'lectura inicial fallida', [320,390,768,1440])
+        browser.viewport(390)
+        browser.js('window.scrollTo(0,0)')
+        browser.screenshot('proteccion-lectura-390', viewport=True)
+
+        browser.click('#recovery-actions [data-reset=empty]')
+        browser.js('window.testQuota=true')
+        browser.click('#confirm-apply')
+        assert 'No se pudo guardar el reemplazo' in content(browser, '#storage-message')
+        assert 'No se pudo leer' in content(browser, '#storage-message')
+        assert storage_raw(browser)==original and content(browser, '#balance')=='$120.53'
+        browser.js('window.testQuota=false')
+        browser.click('#recovery-actions [data-reset=empty]')
+        browser.click('#confirm-apply')
+        assert json.loads(storage_raw(browser))['transactions']==[]
+        browser.cdp('Page.removeScriptToEvaluateOnNewDocument', {'identifier':token})
+        browser.go()
+        assert content(browser, '#empty-title')=='Todavía no hay movimientos'
+
+        future = history['transactions'][0]
+        future_date = browser.js("""const d=new Date(); d.setDate(d.getDate()+1);
+            return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');""")
+        future['date'] = future_date
+        browser.js('localStorage.setItem(arguments[0],arguments[1])', key, json.dumps({'schemaVersion':1,'transactions':[future]}))
+        browser.go()
+        assert browser.js("return document.querySelector('tbody time').dateTime")==future_date
+        assert browser.js("return document.querySelector('#storage-panel').hidden")
+        add(browser, description='Movimiento con fecha local')
+        assert sorted(row['date'] for row in json.loads(storage_raw(browser))['transactions'])[-1]==future_date
+        assert len(json.loads(storage_raw(browser))['transactions'])==2
+        input_value(browser, '#date', future_date)
+        add(browser, description='Intento con fecha futura')
+        assert 'posterior' in content(browser, '#date-error')
+        assert len(json.loads(storage_raw(browser))['transactions'])==2
+
+        before = storage_raw(browser)
+        browser.go()
+        browser.js("Object.defineProperty(crypto,'randomUUID',{value:()=>{throw new TypeError('UUID no disponible')}})")
+        add(browser, description='No se debe registrar')
+        assert 'HTTPS' in content(browser, '#form-error')
+        assert storage_raw(browser)==before
+        assert not console(browser)
+        report.update(historial_original_preservado=3, escrituras_automaticas_tras_lectura_fallida=0,
+                      reemplazo_fallido_conserva_memoria=True, fecha_persistida_futura=future_date,
+                      nueva_fecha_futura_rechazada=True, uuid_fallido_controlado=True)
+
+    with Browser() as browser:
+        browser.viewport(390)
+        browser.go()
+        browser.js('localStorage.setItem(arguments[0],arguments[1])', key, '{"schemaVersion":1,"transactions":[]}')
+        browser.go()
+        tab_a = call('GET', browser.path+'/window')
+        tab_b = open_shared_tab(browser)
+        switch(browser, tab_b)
+        browser.viewport(390)
+        browser.go()
+        switch(browser, tab_a)
+        add(browser, description='Guardado en pestaña A', amount='120.53')
+        latest = storage_raw(browser)
+        switch(browser, tab_b)
+        add(browser, description='Borrador en pestaña B', amount='55.40')
+        assert 'otra pestaña' in content(browser, '#storage-message')
+        assert 'Recarga' in content(browser, '#form-error')
+        assert browser.js("return ['amount','description','category','date'].map(id=>document.getElementById(id).value)")[:3] == [
+            '55.40','Borrador en pestaña B','services']
+        assert content(browser, '#balance')=='$0.00' and storage_raw(browser)==latest
+        report['avisos_responsive'] += notice_layout(browser, 'conflicto de historial', [320,390,768,1440])
+        browser.viewport(390)
+        browser.js('window.scrollTo(0,0)')
+        browser.screenshot('conflicto-registro-390', viewport=True)
+        browser.viewport(1440, 950)
+        browser.screenshot('conflicto-registro-1440', viewport=True)
+
+        browser.viewport(390)
+        browser.go()
+        assert content(browser, '#balance')=='$120.53'
+        add(browser, description='Guardado tras recargar B', amount='55.40')
+        assert content(browser, '#balance')=='$175.93'
+        browser.click('tbody tr:first-child button')
+        assert browser.js("return document.querySelector('dialog').open")
+        switch(browser, tab_a)
+        browser.go()
+        add(browser, description='Actualizado antes del borrado', amount='10.00')
+        latest = storage_raw(browser)
+        switch(browser, tab_b)
+        browser.click('#confirm-apply')
+        assert 'conflicto' in content(browser, '#storage-heading').lower()
+        assert content(browser, '#balance')=='$175.93' and storage_raw(browser)==latest
+
+        browser.go()
+        assert content(browser, '#balance')=='$185.93'
+        browser.click('#mobile-tools button')
+        assert browser.js("return document.querySelector('dialog').open")
+        switch(browser, tab_a)
+        add(browser, description='Actualizado después de confirmar', amount='8.10')
+        latest = storage_raw(browser)
+        switch(browser, tab_b)
+        browser.click('#confirm-apply')
+        assert 'otra pestaña' in content(browser, '#storage-message')
+        assert content(browser, '#balance')=='$185.93' and storage_raw(browser)==latest
+        browser.go()
+        assert content(browser, '#balance')=='$194.03'
+        assert len(json.loads(storage_raw(browser))['transactions'])==4
+        input_value(browser, '#search', 'después de confirmar')
+        assert content(browser, '#history-result')=='Mostrando 1 movimiento · Neto filtrado: +$8.10'
+        assert content(browser, '#balance')=='$194.03'
+        assert not console(browser)
+        report.update(pestanas_reales=2, registro_conflictivo_preserva_borrador=True,
+            borrado_conflictivo_conserva_saldo='$175.93', reemplazo_conflictivo_conserva_saldo='$185.93',
+            recarga_muestra_saldo='$194.03', neto_filtrado='+$8.10', balance_global='$194.03')
+    save('persistencia.json',report)
+    print('Persistencia, UUID, fecha local y conflictos en dos pestañas aprobados.')
+
+
+def axe_close():
+    assert args.axe and args.axe.is_file()
+    source = args.axe.read_text()
+    results = []
+    with Browser() as browser:
+        def scan(width, state):
+            browser.js(source)
+            raw = browser.post('/execute/async', {'script':"""const done=arguments[0];
+                axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})
+                  .then(done);""", 'args':[]})
+            results.append({'ancho':width, 'estado':state, 'version':raw['testEngine']['version'],
+                'infracciones':raw['violations'], 'revision_manual':raw['incomplete']})
+            save('axe-cierre.json',results)
+            assert not raw['violations'], [(rule['id'], [node['target'] for node in rule['nodes']]) for rule in raw['violations']]
+
+        for width in (320, 1440):
+            browser.viewport(width)
+            browser.go()
+            token = protect_unreadable(browser, '{"schemaVersion":1,"transactions":[]}')
+            scan(width, 'lectura inicial fallida')
+            browser.cdp('Page.removeScriptToEvaluateOnNewDocument', {'identifier':token})
+            browser.go()
+            browser.js('localStorage.setItem(arguments[0],arguments[1])', key, '{original protegido')
+            browser.go()
+            browser.click('#recovery-actions [data-reset=empty]')
+            scan(width, 'confirmación de reemplazo')
+            browser.click('#confirm-cancel')
+            browser.js('localStorage.setItem(arguments[0],arguments[1])', key, '{"schemaVersion":1,"transactions":[]}')
+            browser.go()
+            browser.js('localStorage.setItem(arguments[0], arguments[1])', key, '{cambio externo simulado')
+            add(browser)
+            assert 'otra pestaña' in content(browser, '#storage-message')
+            scan(width, 'conflicto detectado')
+    print('Axe de cierre sin infracciones en', len(results), 'estados.')
+
+
+{'funcional':functional, 'axe':accessibility, 'persistencia':persistence_regressions, 'axe-cierre':axe_close}[args.suite]()

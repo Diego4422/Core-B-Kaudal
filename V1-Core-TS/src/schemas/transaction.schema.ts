@@ -12,10 +12,10 @@ const description = z.string()
   .min(3, 'Escribe al menos 3 caracteres.')
   .max(120, 'Usa hasta 120 caracteres.');
 
+const calendarDate = z.string().refine(isCalendarDate, 'Ingresa una fecha válida.');
+
 function createDateSchema(today: string) {
-  return z.string()
-    .refine(isCalendarDate, 'Ingresa una fecha válida.')
-    .refine((date) => !isCalendarDate(date) || date <= today, 'La fecha no puede ser posterior a hoy.');
+  return calendarDate.refine((date) => !isCalendarDate(date) || date <= today, 'La fecha no puede ser posterior a hoy.');
 }
 
 function compatible(data: { type: z.infer<typeof movementType>; category: z.infer<typeof category> }) {
@@ -24,16 +24,21 @@ function compatible(data: { type: z.infer<typeof movementType>; category: z.infe
 
 const categoryError = { message: 'La categoría no corresponde al tipo de movimiento.', path: ['category'] };
 
+const storedTransactionSchema = z.strictObject({
+  id: z.uuid(),
+  type: movementType,
+  amountCents: z.number().int().min(1).max(MAX_MOVEMENT_CENTS),
+  category,
+  description,
+  date: calendarDate,
+  createdAt: z.iso.datetime({ offset: true }),
+}).refine(compatible, categoryError);
+
 export function createTransactionSchema(today: string) {
-  return z.object({
-    id: z.uuid(),
-    type: movementType,
-    amountCents: z.number().int().min(1).max(MAX_MOVEMENT_CENTS),
-    category,
-    description,
-    date: createDateSchema(today),
-    createdAt: z.iso.datetime({ offset: true }),
-  }).refine(compatible, categoryError);
+  return storedTransactionSchema.refine(({ date }) => date <= today, {
+    message: 'La fecha no puede ser posterior a hoy.',
+    path: ['date'],
+  });
 }
 
 export function createFormSchema(today: string) {
@@ -52,21 +57,19 @@ export function createFormSchema(today: string) {
     .transform(({ amount, ...fields }): TransactionDraft => ({ ...fields, amountCents: amount }));
 }
 
-export function createStorageSchema(today: string) {
-  return z.strictObject({
-    schemaVersion: z.literal(1),
-    transactions: z.array(createTransactionSchema(today)).superRefine((entries, context) => {
-      try {
-        summarize(entries);
-      } catch (error) {
-        if (!(error instanceof RangeError)) throw error;
-        context.addIssue({ code: 'custom', message: error.message });
-      }
-    }),
-  });
-}
+export const storageSchema = z.strictObject({
+  schemaVersion: z.literal(1),
+  transactions: z.array(storedTransactionSchema).superRefine((entries, context) => {
+    try {
+      summarize(entries);
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+      context.addIssue({ code: 'custom', message: error.message });
+    }
+  }),
+});
 
-export type Transaction = z.infer<ReturnType<typeof createTransactionSchema>>;
+export type Transaction = z.infer<typeof storedTransactionSchema>;
 export type TransactionDraft = Omit<Transaction, 'id' | 'createdAt'>;
 export type FormFields = z.input<ReturnType<typeof createFormSchema>>;
 export type FieldErrors = Partial<Record<keyof FormFields, string>>;

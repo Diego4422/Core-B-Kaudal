@@ -1,0 +1,36 @@
+npm notice run kaudal-control@1.0.0 test:coverage
+npm notice run vitest run --coverage
+
+ RUN  v5.1.2 /home/diego/Documents/Codex/2026-11-17/contexto-inicial-proyecto-core-a-v1/outputs/Core-B-Kaudal/V1-Core-TS
+      Coverage enabled with v8
+
+
+ Test Files  3 passed (3)
+      Tests  64 passed (64)
+   Start at  17:07:01
+   Duration  1.79s (tests 71%, import 22%, worker 4%, transform 2%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   43.07 |       50 |   53.65 |   42.58 |                   
+ src               |      92 |    89.28 |   81.81 |   93.02 |                   
+  main.ts          |       0 |      100 |     100 |       0 | 6                 
+  state.ts         |   93.87 |    89.28 |   81.81 |   95.23 | 13-14             
+ src/schemas       |      96 |    83.33 |     100 |     100 |                   
+  ...ion.schema.ts |      96 |    83.33 |     100 |     100 | 66                
+ src/storage       |   94.36 |    88.09 |      90 |   96.77 |                   
+  ...ageManager.ts |   94.36 |    88.09 |      90 |   96.77 | 29,49             
+ src/ui            |       0 |        0 |       0 |       0 |                   
+  app.ts           |       0 |        0 |       0 |       0 | 11-264            
+  dom.ts           |       0 |        0 |       0 |       0 | 7-20              
+  history.ts       |       0 |        0 |       0 |       0 | 11-90             
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 43.07% ( 202/469 )
+Branches     : 50% ( 124/248 )
+Functions    : 53.65% ( 44/82 )
+Lines        : 42.58% ( 178/418 )
+================================================================================

@@ -1,12 +1,13 @@
-import { getLocalTodayIso } from '../domain/dates';
 import { createExamples } from '../domain/examples';
-import { createStorageSchema } from '../schemas/transaction.schema';
+import { storageSchema } from '../schemas/transaction.schema';
 import type { ApiResponse, Transaction } from '../schemas/transaction.schema';
 
 export const STORAGE_KEY = 'kaudal_v1_data';
 
 export type StoreAccess = Pick<Storage, 'getItem' | 'setItem'>;
-export type Persistence = 'saved' | 'temporary' | 'protected';
+export type HistoryVersion = string | null;
+type Protection = 'protected' | 'unreadable';
+export type Persistence = 'saved' | 'temporary' | 'conflict' | Protection;
 
 export interface LoadedHistory {
   transactions: readonly Transaction[];
@@ -14,10 +15,15 @@ export interface LoadedHistory {
   seeded: boolean;
 }
 
-const memoryMessage = 'Almacenamiento local no disponible: los cambios se mantienen solo en memoria durante esta sesión.';
+export const conflictMessage = 'El historial cambió en otra pestaña. Recarga Kaudal antes de continuar.';
+const memoryFailure = {
+  ok: false, error: { code: 'temporary', message: 'No se pudo acceder al almacenamiento local.' },
+} as const;
 
 export class StorageManager {
-  private blocked = false;
+  private protection: Protection | null = null;
+  private lastSeen: HistoryVersion | undefined;
+  private conflicted = false;
   private readonly access: () => StoreAccess;
 
   constructor(access: () => StoreAccess = () => window.localStorage) {
@@ -25,16 +31,23 @@ export class StorageManager {
   }
 
   load(now: Date): LoadedHistory {
-    let raw: string | null;
-    try {
-      raw = this.access().getItem(STORAGE_KEY);
-    } catch {
-      return { transactions: [], persistence: 'temporary', seeded: false };
+    this.conflicted = false;
+    this.protection = null;
+    this.lastSeen = undefined;
+    const current = this.read();
+    if (!current.ok) {
+      this.protection = 'unreadable';
+      return { transactions: [], persistence: 'unreadable', seeded: false };
     }
 
+    const raw = current.data;
+    this.lastSeen = raw;
     if (raw === null) {
       const transactions = createExamples(now);
-      const saved = this.save(transactions, now);
+      const saved = this.save(transactions);
+      if (!saved.ok && saved.error.code === 'conflict') {
+        return { transactions: [], persistence: 'conflict', seeded: false };
+      }
       return { transactions, persistence: saved.ok ? 'saved' : 'temporary', seeded: true };
     }
 
@@ -44,35 +57,70 @@ export class StorageManager {
     } catch {
       payload = null;
     }
-    const parsed = createStorageSchema(getLocalTodayIso(now)).safeParse(payload);
-    this.blocked = !parsed.success;
+    const parsed = storageSchema.safeParse(payload);
     if (parsed.success) return { transactions: parsed.data.transactions, persistence: 'saved', seeded: false };
+    this.protection = 'protected';
     return { transactions: [], persistence: 'protected', seeded: false };
   }
 
-  save(transactions: readonly Transaction[], now: Date): ApiResponse<null> {
-    if (this.blocked) {
-      return { ok: false, error: { code: 'protected', message: 'Los datos originales siguen protegidos.' } };
+  save(transactions: readonly Transaction[]): ApiResponse<null> {
+    if (this.conflicted) return this.conflict();
+    if (this.protection || this.lastSeen === undefined) {
+      return { ok: false, error: { code: this.protection ?? 'unreadable', message: 'Los datos originales siguen protegidos.' } };
     }
-    return this.write(transactions, now);
+    return this.write(transactions, this.lastSeen);
   }
 
-  replaceAfterConfirmation(transactions: readonly Transaction[], now: Date): ApiResponse<null> {
-    const saved = this.write(transactions, now);
-    if (saved.ok) this.blocked = false;
+  prepareReplacement(): ApiResponse<HistoryVersion> {
+    const current = this.checkCurrent(this.lastSeen);
+    if (current.ok) this.lastSeen = current.data;
+    return current;
+  }
+
+  replaceAfterConfirmation(transactions: readonly Transaction[], confirmedVersion: HistoryVersion): ApiResponse<null> {
+    if (this.lastSeen !== confirmedVersion) return this.conflict();
+    const saved = this.write(transactions, confirmedVersion);
+    if (saved.ok) this.protection = null;
     return saved;
   }
 
-  private write(transactions: readonly Transaction[], now: Date): ApiResponse<null> {
-    const payload = createStorageSchema(getLocalTodayIso(now)).safeParse({ schemaVersion: 1, transactions });
+  private read(): ApiResponse<HistoryVersion> {
+    try {
+      const raw = this.access().getItem(STORAGE_KEY);
+      if (typeof raw === 'string' || raw === null) return { ok: true, data: raw };
+    } catch {
+      return memoryFailure;
+    }
+    return memoryFailure;
+  }
+
+  private conflict(): ApiResponse<never> {
+    this.conflicted = true;
+    return { ok: false, error: { code: 'conflict', message: conflictMessage } };
+  }
+
+  private checkCurrent(expected: HistoryVersion | undefined): ApiResponse<HistoryVersion> {
+    if (this.conflicted) return this.conflict();
+    const current = this.read();
+    if (current.ok && expected !== undefined && current.data !== expected) return this.conflict();
+    return current;
+  }
+
+  private write(transactions: readonly Transaction[], expected: HistoryVersion): ApiResponse<null> {
+    const payload = storageSchema.safeParse({ schemaVersion: 1, transactions });
     if (!payload.success) {
       return { ok: false, error: { code: 'invalid', message: 'No se puede guardar un historial inválido.' } };
     }
+    const next = JSON.stringify(payload.data);
+    const current = this.checkCurrent(expected);
+    if (!current.ok) return current;
+
     try {
-      this.access().setItem(STORAGE_KEY, JSON.stringify(payload.data));
+      this.access().setItem(STORAGE_KEY, next);
+      this.lastSeen = next;
       return { ok: true, data: null };
     } catch {
-      return { ok: false, error: { code: 'temporary', message: memoryMessage } };
+      return memoryFailure;
     }
   }
 }

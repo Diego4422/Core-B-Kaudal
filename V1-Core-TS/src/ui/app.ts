@@ -3,16 +3,19 @@ import { getLocalTodayIso } from '../domain/dates';
 import { formatUsd } from '../domain/money';
 import type { FieldErrors, FormFields } from '../schemas/transaction.schema';
 import type { AppState } from '../state';
-import type { Persistence } from '../storage/StorageManager';
+import { conflictMessage } from '../storage/StorageManager';
+import type { HistoryVersion, Persistence } from '../storage/StorageManager';
 import { element, populateCategories, updateText } from './dom';
 import { initializeHistory } from './history';
 
 const persistenceCopy: Record<Exclude<Persistence, 'saved'>, string> = {
   protected: 'Se detectaron datos dañados o incompatibles. El historial original sigue protegido y los cambios se mantienen en memoria hasta que autorices su sustitución.',
+  unreadable: 'No se pudo leer el historial guardado al iniciar. Para protegerlo, los cambios se mantienen solo en memoria. Puedes recargar para intentar leerlo de nuevo.',
   temporary: 'Almacenamiento local no disponible: los cambios se mantienen solo en memoria durante esta sesión.',
+  conflict: conflictMessage,
 };
 
-type Confirmation = { kind: 'delete'; id: string } | { kind: 'examples' | 'empty' };
+type Confirmation = { kind: 'delete'; id: string } | { kind: 'examples' | 'empty'; version: HistoryVersion };
 
 export function initializeApp(root: Document, state: AppState) {
   const form = element(root, '#entry-form', HTMLFormElement);
@@ -33,6 +36,7 @@ export function initializeApp(root: Document, state: AppState) {
   const errorMessages = Object.fromEntries(Object.keys(fields).map((key) => [key, element(form, `#${key}-error`, HTMLElement)]));
   const storage = element(root, '#storage-panel', HTMLElement);
   const storageMessage = element(root, '#storage-message', HTMLElement);
+  const storageHeading = element(root, '#storage-heading', HTMLElement);
   const recovery = element(root, '#recovery-actions', HTMLElement);
   const summary = {
     balance: element(root, '#balance', HTMLElement),
@@ -50,6 +54,8 @@ export function initializeApp(root: Document, state: AppState) {
   const history = initializeHistory(root, () => state.snapshot().transactions);
   let pending: Confirmation | null = null;
   let focusReturn: HTMLElement | null = null;
+  let hasConflict = false;
+  let recoveryError = '';
 
   function refreshDate(reset = false) {
     const today = getLocalTodayIso();
@@ -57,8 +63,22 @@ export function initializeApp(root: Document, state: AppState) {
     if (reset || !date.value) date.value = today;
   }
 
+  function renderPersistence() {
+    const persistence = hasConflict ? 'conflict' : state.snapshot().persistence;
+    storage.hidden = persistence === 'saved' && !recoveryError;
+    recovery.hidden = persistence !== 'protected' && persistence !== 'unreadable';
+    updateText(storageHeading, persistence === 'conflict' ? 'Conflicto de historial' : 'Almacenamiento local');
+    const warning = persistence === 'saved' ? '' : persistenceCopy[persistence];
+    updateText(storageMessage, persistence === 'conflict' ? warning : [warning, recoveryError].filter(Boolean).join(' '));
+  }
+
+  function reportConflict() {
+    hasConflict = true;
+    renderPersistence();
+  }
+
   function render() {
-    const { totals, persistence } = state.snapshot();
+    const { totals } = state.snapshot();
     updateText(summary.balance, formatUsd(totals.net));
     updateText(summary.income, formatUsd(totals.income, true));
     updateText(summary.expense, formatUsd(-totals.expense));
@@ -66,9 +86,7 @@ export function initializeApp(root: Document, state: AppState) {
     updateText(summary.count, `${total} ${total === 1 ? 'movimiento registrado' : 'movimientos registrados'}`);
     updateText(summary.incomeCount, `${totals.incomeCount} ${totals.incomeCount === 1 ? 'ingreso' : 'ingresos'}`);
     updateText(summary.expenseCount, `${totals.expenseCount} ${totals.expenseCount === 1 ? 'gasto' : 'gastos'}`);
-    storage.hidden = persistence === 'saved';
-    recovery.hidden = persistence !== 'protected';
-    updateText(storageMessage, persistence === 'saved' ? '' : persistenceCopy[persistence]);
+    renderPersistence();
     history.render();
   }
 
@@ -123,7 +141,12 @@ export function initializeApp(root: Document, state: AppState) {
     };
     const result = state.add(input);
     if (!result.ok) {
-      updateText(formError, result.error.message);
+      if (result.error.code === 'conflict') {
+        reportConflict();
+        updateText(formError, 'Recarga Kaudal antes de guardar. Los campos siguen en el formulario.');
+      } else {
+        updateText(formError, result.error.message);
+      }
       showFormErrors(result.fields);
       return;
     }
@@ -167,12 +190,25 @@ export function initializeApp(root: Document, state: AppState) {
   for (const opener of root.querySelectorAll<HTMLButtonElement>('button[data-reset]')) {
     opener.addEventListener('click', () => {
       const empty = opener.dataset.reset === 'empty';
-      const protectedData = state.snapshot().persistence === 'protected';
+      const prepared = state.prepareReset();
+      if (!prepared.ok) {
+        if (prepared.error.code === 'conflict') {
+          reportConflict();
+          updateText(historyStatus, 'Restablecimiento cancelado. Recarga Kaudal para revisar el historial.');
+        } else {
+          recoveryError = 'No se pudo comprobar el historial guardado. Vuelve a intentar o recarga Kaudal.';
+          renderPersistence();
+        }
+        return;
+      }
+      recoveryError = '';
+      renderPersistence();
+      const persistence = state.snapshot().persistence;
       const mode = empty ? 'Se iniciará un historial vacío.' : 'Se cargarán ocho movimientos ficticios.';
-      const replacement = protectedData
-        ? 'Se sustituirán los datos protegidos y el historial temporal.'
+      const replacement = persistence === 'protected' || persistence === 'unreadable'
+        ? 'Se sustituirán los datos guardados y el historial temporal.'
         : 'Se sustituirán los movimientos del historial actual.';
-      openConfirmation({ kind: empty ? 'empty' : 'examples' }, opener,
+      openConfirmation({ kind: empty ? 'empty' : 'examples', version: prepared.data }, opener,
         empty ? '¿Iniciar historial vacío?' : '¿Restaurar datos de ejemplo?',
         `${mode} ${replacement}`,
         empty ? 'Iniciar historial vacío' : 'Restaurar ejemplo');
@@ -189,13 +225,25 @@ export function initializeApp(root: Document, state: AppState) {
   confirm.addEventListener('click', () => {
     if (!pending) return;
     const action = pending;
-    const result = action.kind === 'delete' ? state.remove(action.id) : state.reset(action.kind);
+    const result = action.kind === 'delete' ? state.remove(action.id) : state.reset(action.kind, action.version);
     dialog.close();
     if (!result.ok) {
-      updateText(historyStatus, result.error.message);
+      if (result.error.code === 'conflict') {
+        reportConflict();
+        updateText(historyStatus, 'Cambio cancelado. Recarga Kaudal para revisar el historial.');
+      } else if (action.kind !== 'delete') {
+        recoveryError = 'No se pudo guardar el reemplazo. Se conservaron los movimientos de esta sesión.';
+        renderPersistence();
+        updateText(historyStatus, 'No se guardó el reemplazo.');
+      } else {
+        updateText(historyStatus, result.error.message);
+      }
       return;
     }
-    if (action.kind !== 'delete') history.clearFilters();
+    if (action.kind !== 'delete') {
+      recoveryError = '';
+      history.clearFilters();
+    }
     render();
     const message: Record<Confirmation['kind'], string> = {
       delete: 'Movimiento eliminado',
