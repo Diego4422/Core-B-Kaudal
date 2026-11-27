@@ -1,0 +1,75 @@
+{
+  "metodo": "Luminancia relativa WCAG para los casos que Axe dejó en revisión. Para el balance se aplica el anillo con mayor opacidad sobre el extremo más claro del fondo.",
+  "resultados": [
+    {
+      "elemento": "Cabecera y etiquetas claras",
+      "primer_plano": "text-primary",
+      "fondo": "bg-canvas",
+      "ratio": 17.84,
+      "minimo": 4.5
+    },
+    {
+      "elemento": "Texto secundario de cabecera",
+      "primer_plano": "text-secondary",
+      "fondo": "bg-canvas",
+      "ratio": 9.79,
+      "minimo": 4.5
+    },
+    {
+      "elemento": "Rótulo de indicadores",
+      "primer_plano": "accent-secondary",
+      "fondo": "bg-canvas",
+      "ratio": 8.44,
+      "minimo": 4.5
+    },
+    {
+      "elemento": "Balance: rótulo",
+      "primer_plano": "accent-primary",
+      "fondo": "balance-cota-clara",
+      "ratio": 8.16,
+      "minimo": 4.5
+    },
+    {
+      "elemento": "Balance: cifra",
+      "primer_plano": "text-primary",
+      "fondo": "balance-cota-clara",
+      "ratio": 10.64,
+      "minimo": 4.5
+    },
+    {
+      "elemento": "Balance: nota",
+      "primer_plano": "text-secondary",
+      "fondo": "balance-cota-clara",
+      "ratio": 5.84,
+      "minimo": 4.5
+    },
+    {
+      "elemento": "Ejes SVG",
+      "primer_plano": "text-secondary",
+      "fondo": "bg-surface",
+      "ratio": 8.73,
+      "minimo": 4.5
+    },
+    {
+      "elemento": "Error en diálogo",
+      "primer_plano": "status-expense",
+      "fondo": "bg-elevated",
+      "ratio": 5.14,
+      "minimo": 4.5
+    },
+    {
+      "elemento": "Bordes funcionales en diálogo",
+      "primer_plano": "border-control",
+      "fondo": "bg-elevated",
+      "ratio": 3.85,
+      "minimo": 3
+    },
+    {
+      "elemento": "Bordes funcionales en panel",
+      "primer_plano": "border-control",
+      "fondo": "bg-surface",
+      "ratio": 4.62,
+      "minimo": 3
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+npm notice run kaudal-dashboard@2.0.0 build
+npm notice run vite build
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 128 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                           0.74 kB │ gzip:   0.43 kB
+dist/assets/inter-latin-Dx4kXJAl.woff2   48.25 kB
+dist/assets/index-DBfdMoyD.css           16.72 kB │ gzip:   4.24 kB
+dist/assets/index-T62FWUZR.js           338.45 kB │ gzip: 103.31 kB
+
+✓ built in 194ms

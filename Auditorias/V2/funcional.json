@@ -1,0 +1,197 @@
+{
+  "url": "http://127.0.0.1:8771/",
+  "responsive": [
+    {
+      "client": 320,
+      "document": 320,
+      "font": "16px",
+      "outside": [],
+      "width": 320,
+      "zoom": 100
+    },
+    {
+      "client": 375,
+      "document": 375,
+      "font": "16px",
+      "outside": [],
+      "width": 375,
+      "zoom": 100
+    },
+    {
+      "client": 390,
+      "document": 390,
+      "font": "16px",
+      "outside": [],
+      "width": 390,
+      "zoom": 100
+    },
+    {
+      "client": 430,
+      "document": 430,
+      "font": "16px",
+      "outside": [],
+      "width": 430,
+      "zoom": 100
+    },
+    {
+      "client": 768,
+      "document": 768,
+      "font": "16px",
+      "outside": [],
+      "width": 768,
+      "zoom": 100
+    },
+    {
+      "client": 1024,
+      "document": 1024,
+      "font": "16px",
+      "outside": [],
+      "width": 1024,
+      "zoom": 100
+    },
+    {
+      "client": 1280,
+      "document": 1280,
+      "font": "16px",
+      "outside": [],
+      "width": 1280,
+      "zoom": 100
+    },
+    {
+      "client": 1440,
+      "document": 1440,
+      "font": "16px",
+      "outside": [],
+      "width": 1440,
+      "zoom": 100
+    }
+  ],
+  "ampliacion": [
+    {
+      "client": 320,
+      "document": 320,
+      "font": "24px",
+      "outside": [],
+      "width": 320,
+      "zoom": 150,
+      "vista": "resumen"
+    },
+    {
+      "client": 320,
+      "document": 320,
+      "font": "32px",
+      "outside": [],
+      "width": 320,
+      "zoom": 200,
+      "vista": "resumen"
+    },
+    {
+      "client": 320,
+      "document": 320,
+      "font": "24px",
+      "outside": [],
+      "width": 320,
+      "zoom": 150,
+      "vista": "movimientos"
+    },
+    {
+      "client": 320,
+      "document": 320,
+      "font": "32px",
+      "outside": [],
+      "width": 320,
+      "zoom": 200,
+      "vista": "movimientos"
+    },
+    {
+      "client": 390,
+      "document": 390,
+      "font": "24px",
+      "outside": [],
+      "width": 390,
+      "zoom": 150,
+      "vista": "resumen"
+    },
+    {
+      "client": 390,
+      "document": 390,
+      "font": "32px",
+      "outside": [],
+      "width": 390,
+      "zoom": 200,
+      "vista": "resumen"
+    },
+    {
+      "client": 390,
+      "document": 390,
+      "font": "24px",
+      "outside": [],
+      "width": 390,
+      "zoom": 150,
+      "vista": "movimientos"
+    },
+    {
+      "client": 390,
+      "document": 390,
+      "font": "32px",
+      "outside": [],
+      "width": 390,
+      "zoom": 200,
+      "vista": "movimientos"
+    },
+    {
+      "client": 1440,
+      "document": 1440,
+      "font": "24px",
+      "outside": [],
+      "width": 1440,
+      "zoom": 150,
+      "vista": "resumen"
+    },
+    {
+      "client": 1440,
+      "document": 1440,
+      "font": "32px",
+      "outside": [],
+      "width": 1440,
+      "zoom": 200,
+      "vista": "resumen"
+    },
+    {
+      "client": 1440,
+      "document": 1440,
+      "font": "24px",
+      "outside": [],
+      "width": 1440,
+      "zoom": 150,
+      "vista": "movimientos"
+    },
+    {
+      "client": 1440,
+      "document": 1440,
+      "font": "32px",
+      "outside": [],
+      "width": 1440,
+      "zoom": 200,
+      "vista": "movimientos"
+    }
+  ],
+  "acciones": {
+    "registro_ingreso_y_gasto": true,
+    "persistencia_recarga": true,
+    "saldo_acumulado": "$4,875.20",
+    "saldo_periodo": "$6,445.20",
+    "neto_filtrado": "-$25.50",
+    "graficos_actualizados": true,
+    "borrado_confirmado": true,
+    "tab_escape_y_retorno": true,
+    "movimiento_reducido": true,
+    "original_protegido": true,
+    "dos_pestanas": true,
+    "conflicto_reemplazo_antiguo": true,
+    "reemplazo_solo_memoria_R01": true,
+    "clave_v1_preservada": true,
+    "errores_consola": []
+  },
+  "chromium": "157.0.8103.78"
+}

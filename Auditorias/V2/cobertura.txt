@@ -1,0 +1,44 @@
+npm notice run kaudal-dashboard@2.0.0 test:coverage
+npm notice run vitest run --coverage
+
+ RUN  v5.1.2 /home/diego/Documents/Codex/2026-11-17/contexto-inicial-proyecto-core-a-v1/outputs/Core-B-Kaudal/V2-React-App
+      Coverage enabled with v8
+
+
+ Test Files  5 passed (5)
+      Tests  77 passed (77)
+   Start at  17:37:09
+   Duration  4.37s (tests 66%, import 17%, environment 12%, worker 3%, transform 2%)
+
+    Isolate  5 workers spawned · ~187ms startup each (spawn + environment, per file)
+             at least ~748ms faster with isolate: false — reuses workers across files instead of one per file
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   95.39 |    91.22 |   94.92 |   97.59 |                   
+ src               |   91.87 |    90.43 |    87.8 |   94.28 |                   
+  App.tsx          |    87.5 |    92.98 |   81.25 |   93.02 | 75,132,239        
+  main.tsx         |       0 |        0 |     100 |       0 | 6-8               
+  reporting.ts     |     100 |     87.5 |     100 |     100 | 67,83             
+  state.ts         |   95.23 |     92.5 |   83.33 |   96.36 | 15-16             
+ src/components    |   98.42 |    88.88 |     100 |     100 |                   
+  Charts.tsx       |     100 |    94.44 |     100 |     100 | 187               
+  Dialogs.tsx      |   96.61 |    85.18 |     100 |     100 | ...09,184,271-285 
+  PeriodSelect.tsx |     100 |       50 |     100 |     100 | 23                
+  Transactions.tsx |     100 |    91.66 |     100 |     100 | 132-146           
+ src/hooks         |   93.33 |    92.85 |   91.66 |     100 |                   
+  ...ansactions.ts |   93.33 |    92.85 |   91.66 |     100 | 32                
+ src/schemas       |      96 |    83.33 |     100 |     100 |                   
+  ...ion.schema.ts |      96 |    83.33 |     100 |     100 | 66                
+ src/storage       |   94.36 |    88.09 |      90 |   96.82 |                   
+  ...ageManager.ts |   94.36 |    88.09 |      90 |   96.82 | 31,51             
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 95.39% ( 456/478 )
+Branches     : 91.22% ( 312/342 )
+Functions    : 94.92% ( 131/138 )
+Lines        : 97.59% ( 405/415 )
+================================================================================

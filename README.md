@@ -1,43 +1,24 @@
-# Kaudal Control
+# Kaudal
 
-**Core B de DCR Web Studio** · V1 · Semanas 13–16
+**Core B de DCR Web Studio** · Claridad en cada movimiento.
 
-Kaudal es una aplicación demostrativa en USD para registrar ingresos y gastos y consultar el flujo de caja de un pequeño negocio. La primera apertura ofrece ocho movimientos ficticios. La interfaz Midnight Glass tiene un isotipo propio y usa Inter local, cifras tabulares y controles pensados para móvil y escritorio.
+Kaudal es una aplicación demostrativa para registrar ingresos y gastos en USD y consultar el flujo de caja. Midnight Glass, el isotipo y la tipografía Inter local identifican las dos versiones.
 
-![Kaudal Control con el balance, el formulario y el historial a 1440 px](Auditorias/V1/kaudal-1440.png)
+| Versión | Alcance | Código y documentación | Evidencias |
+| --- | --- | --- | --- |
+| Kaudal Control V1 | Semanas 13–16 · TypeScript, Zod y Vitest | [V1-Core-TS](V1-Core-TS/README.md) · [Arquitectura](Documentacion/arquitectura-v1.md) | [Cierre 020-C](Auditorias/V1/Cierre-020-C/README.md) |
+| Kaudal Dashboard V2 | Semanas 17–20 · React, TypeScript, Zod y gráficos SVG | [V2-React-App](V2-React-App/README.md) · [Arquitectura](Documentacion/arquitectura-v2.md) | [Auditoría 021](Auditorias/V2/README.md) |
 
-## Ejecutar en local
+![Kaudal Dashboard V2 con el balance, el flujo de caja y los gastos por categoría](Auditorias/V2/kaudal-v2-1440.png)
 
-Con Node.js 22.12 o superior de la rama 22, Node.js 24.x o Node.js 26+, y npm, desde la raíz del proyecto:
+## Ejecutar Kaudal Dashboard
+
+Desde la raíz del repositorio, con Node.js 22.13 o posterior de la rama 22, 24.x o 26+, y npm:
 
 ```bash
-cd V1-Core-TS
+cd V2-React-App
 npm ci
 npm run dev
 ```
 
-Abre la URL que imprime Vite. Usa un origen local HTTP como `localhost` o `127.0.0.1`.
-
-```bash
-npm run typecheck
-npm test
-npm run test:coverage
-npm run build
-npm run preview
-```
-
-## Qué incluye
-
-- Registro y eliminación confirmada de movimientos. Búsqueda por descripción o categoría, filtros combinables y neto filtrado independiente del balance global.
-- Importes en céntimos enteros y validación de fechas locales, categorías, identificadores y límites acumulados.
-- Historial persistente en el navegador. Si el historial está dañado o la lectura inicial falla, Kaudal protege el original y permite trabajar temporalmente. El reemplazo requiere confirmación y vuelve a comprobar el contenido antes de escribir.
-- Interfaz y navegación por teclado, con tabla en escritorio y tarjetas en móvil.
-
-## Documentación y evidencias
-
-- [Aplicación V1 y comandos](V1-Core-TS/README.md)
-- [Arquitectura y decisiones](Documentacion/arquitectura-v1.md)
-- [Cierre técnico 020-C](Auditorias/V1/Cierre-020-C/README.md)
-- [Auditoría visual inicial y capturas](Auditorias/V1/README.md)
-
-El proyecto se preparó para revisión local. Usa datos ficticios y almacenamiento del navegador por origen. El historial queda en el dispositivo. Si otra pestaña modifica el contenido guardado, Kaudal rechaza la escritura desactualizada y pide recargar. Esta comprobación es optimista y puede haber una carrera entre la comparación y la escritura. Inter se incluye bajo [SIL Open Font License 1.1](V1-Core-TS/src/styles/fonts/OFL-Inter.txt).
+Abre la URL local de Vite. Cada versión funciona por separado y conserva su historial bajo una clave distinta. La V1 aprobada queda registrada en la etiqueta local `v1.0-kaudal`. [Captura móvil V2](Auditorias/V2/kaudal-v2-390.png)
