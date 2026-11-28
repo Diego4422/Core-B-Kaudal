@@ -1,0 +1,4950 @@
+[
+  {
+    "ancho": 390,
+    "estado": "gráficos",
+    "axe": "4.14.0",
+    "infracciones": [],
+    "revision_manual": [
+      {
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"_r_0_\"><option value=\"all\">Todo el historial</option><option value=\"7\">Últimos 7 días</option><option value=\"30\">Últimos 30 días</option><option value=\"90\">Últimos 90 días</option></select>",
+                    "target": [
+                      "#_r_0_"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"_r_0_\"><option value=\"all\">Todo el historial</option><option value=\"7\">Últimos 7 días</option><option value=\"30\">Últimos 30 días</option><option value=\"90\">Últimos 90 días</option></select>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#_r_0_"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.4pt (12.48px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<h2>Balance neto acumulado</h2>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".balance > .metric-top > h2"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "3:1",
+                  "fgColor": null,
+                  "fontSize": "22.8pt (30.4px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"figure\" data-testid=\"balance\">$4,820.50</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "p[data-testid=\"balance\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"metric-note\">8 movimientos registrados</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".balance > .metric-note"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"124\" text-anchor=\"end\" dominant-baseline=\"middle\">$0</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[y=\"124\"][x=\"54\"][text-anchor=\"end\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"86.66666666666667\" text-anchor=\"end\" dominant-baseline=\"middle\">$1K</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[y=\"86.66666666666667\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"49.33333333333334\" text-anchor=\"end\" dominant-baseline=\"middle\">$2K</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[y=\"49.33333333333334\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"12\" text-anchor=\"end\" dominant-baseline=\"middle\">$3K</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[y=\"12\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"93.3\" dy=\"0\">15–17</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"93.3\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"93.3\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"93.3\"][dy=\"14\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"157.89999999999998\" dy=\"0\">18–20</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"157.89999999999998\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"157.89999999999998\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"157.89999999999998\"][dy=\"14\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"222.5\" dy=\"0\">21–23</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"222.5\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"222.5\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"222.5\"][dy=\"14\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"287.09999999999997\" dy=\"0\">24–26</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"287.09999999999997\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"287.09999999999997\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"287.09999999999997\"][dy=\"14\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"351.7\" dy=\"0\">27</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"351.7\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"351.7\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"351.7\"][dy=\"14\"]:nth-child(2)"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"351.7\" dy=\"14\">1 día</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"351.7\"][dy=\"14\"]:nth-child(3)"
+            ]
+          }
+        ],
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ]
+      }
+    ]
+  },
+  {
+    "ancho": 390,
+    "estado": "detalle de intervalos",
+    "axe": "4.14.0",
+    "infracciones": [],
+    "revision_manual": [
+      {
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"_r_0_\"><option value=\"all\">Todo el historial</option><option value=\"7\">Últimos 7 días</option><option value=\"30\">Últimos 30 días</option><option value=\"90\">Últimos 90 días</option></select>",
+                    "target": [
+                      "#_r_0_"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"_r_0_\"><option value=\"all\">Todo el historial</option><option value=\"7\">Últimos 7 días</option><option value=\"30\">Últimos 30 días</option><option value=\"90\">Últimos 90 días</option></select>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#_r_0_"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.4pt (12.48px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<h2>Balance neto acumulado</h2>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".balance > .metric-top > h2"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "3:1",
+                  "fgColor": null,
+                  "fontSize": "22.8pt (30.4px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"figure\" data-testid=\"balance\">$4,820.50</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "p[data-testid=\"balance\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"metric-note\">8 movimientos registrados</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".balance > .metric-note"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"124\" text-anchor=\"end\" dominant-baseline=\"middle\">$0</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[y=\"124\"][x=\"54\"][text-anchor=\"end\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"86.66666666666667\" text-anchor=\"end\" dominant-baseline=\"middle\">$1K</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[y=\"86.66666666666667\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"49.33333333333334\" text-anchor=\"end\" dominant-baseline=\"middle\">$2K</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[y=\"49.33333333333334\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"12\" text-anchor=\"end\" dominant-baseline=\"middle\">$3K</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[y=\"12\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"93.3\" dy=\"0\">15–17</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"93.3\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"93.3\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"93.3\"][dy=\"14\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"157.89999999999998\" dy=\"0\">18–20</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"157.89999999999998\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"157.89999999999998\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"157.89999999999998\"][dy=\"14\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"222.5\" dy=\"0\">21–23</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"222.5\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"222.5\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"222.5\"][dy=\"14\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"287.09999999999997\" dy=\"0\">24–26</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"287.09999999999997\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"287.09999999999997\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"287.09999999999997\"][dy=\"14\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"351.7\" dy=\"0\">27</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"351.7\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"351.7\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"351.7\"][dy=\"14\"]:nth-child(2)"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"351.7\" dy=\"14\">1 día</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"351.7\"][dy=\"14\"]:nth-child(3)"
+            ]
+          }
+        ],
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ]
+      }
+    ]
+  },
+  {
+    "ancho": 390,
+    "estado": "aviso de futuras en resumen",
+    "axe": "4.14.0",
+    "infracciones": [],
+    "revision_manual": [
+      {
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"_r_0_\"><option value=\"all\">Todo el historial</option><option value=\"7\">Últimos 7 días</option><option value=\"30\">Últimos 30 días</option><option value=\"90\">Últimos 90 días</option></select>",
+                    "target": [
+                      "#_r_0_"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"_r_0_\"><option value=\"all\">Todo el historial</option><option value=\"7\">Últimos 7 días</option><option value=\"30\">Últimos 30 días</option><option value=\"90\">Últimos 90 días</option></select>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#_r_0_"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.4pt (12.48px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<h2>Balance neto del periodo</h2>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".balance > .metric-top > h2"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "3:1",
+                  "fgColor": null,
+                  "fontSize": "22.8pt (30.4px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"figure\" data-testid=\"balance\">$6,390.50</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "p[data-testid=\"balance\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"metric-note\">5 movimientos registrados</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".balance > .metric-note"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"124\" text-anchor=\"end\" dominant-baseline=\"middle\">$0</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[x=\"54\"][y=\"124\"][text-anchor=\"end\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"86.66666666666667\" text-anchor=\"end\" dominant-baseline=\"middle\">$1K</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[y=\"86.66666666666667\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"49.33333333333334\" text-anchor=\"end\" dominant-baseline=\"middle\">$2K</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[y=\"49.33333333333334\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"12\" text-anchor=\"end\" dominant-baseline=\"middle\">$3K</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[y=\"12\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"101.375\" dy=\"0\">21–22</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"101.375\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"101.375\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"101.375\"][dy=\"14\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"182.125\" dy=\"0\">23–24</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"182.125\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"182.125\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"182.125\"][dy=\"14\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"262.875\" dy=\"0\">25–26</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"262.875\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"262.875\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"262.875\"][dy=\"14\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"343.625\" dy=\"0\">27</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"343.625\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"343.625\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"343.625\"][dy=\"14\"]:nth-child(2)"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"343.625\" dy=\"14\">1 día</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"343.625\"][dy=\"14\"]:nth-child(3)"
+            ]
+          }
+        ],
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ]
+      }
+    ]
+  },
+  {
+    "ancho": 390,
+    "estado": "aviso de futuras en historial",
+    "axe": "4.14.0",
+    "infracciones": [],
+    "revision_manual": [
+      {
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select><option value=\"\">Todos</option><option value=\"income\">Ingresos</option><option value=\"expense\">Gastos</option></select>",
+                    "target": [
+                      "label:nth-child(3) > select"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select><option value=\"\">Todos</option><option value=\"income\">Ingresos</option><option value=\"expense\">Gastos</option></select>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "label:nth-child(3) > select"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select>",
+                    "target": [
+                      "label:nth-child(4) > select"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "label:nth-child(4) > select"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"_r_5_\"><option value=\"all\">Todo el historial</option><option value=\"7\">Últimos 7 días</option><option value=\"30\">Últimos 30 días</option><option value=\"90\">Últimos 90 días</option></select>",
+                    "target": [
+                      "#_r_5_"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"_r_5_\"><option value=\"all\">Todo el historial</option><option value=\"7\">Últimos 7 días</option><option value=\"30\">Últimos 30 días</option><option value=\"90\">Últimos 90 días</option></select>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#_r_5_"
+            ]
+          }
+        ],
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ]
+      }
+    ]
+  },
+  {
+    "ancho": 1440,
+    "estado": "gráficos",
+    "axe": "4.14.0",
+    "infracciones": [],
+    "revision_manual": [
+      {
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "3:1",
+                  "fgColor": null,
+                  "fontSize": "31.2pt (41.6px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"layout\">",
+                    "target": [
+                      ".layout"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<h1 id=\"page-title\" tabindex=\"-1\">Resumen de caja</h1>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#page-title"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"layout\">",
+                    "target": [
+                      ".layout"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p>Claridad en cada movimiento.</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".heading > p"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"layout\">",
+                    "target": [
+                      ".layout"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<h2>Indicadores financieros</h2>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".summary-heading > h2"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"layout\">",
+                    "target": [
+                      ".layout"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<span>Periodo del resumen</span>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "label > span"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"_r_0_\"><option value=\"all\">Todo el historial</option><option value=\"7\">Últimos 7 días</option><option value=\"30\">Últimos 30 días</option><option value=\"90\">Últimos 90 días</option></select>",
+                    "target": [
+                      "#_r_0_"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"_r_0_\"><option value=\"all\">Todo el historial</option><option value=\"7\">Últimos 7 días</option><option value=\"30\">Últimos 30 días</option><option value=\"90\">Últimos 90 días</option></select>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#_r_0_"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.4pt (12.48px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<h2>Balance neto acumulado</h2>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".balance > .metric-top > h2"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "3:1",
+                  "fgColor": null,
+                  "fontSize": "33.6pt (44.8px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"figure\" data-testid=\"balance\">$4,820.50</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "p[data-testid=\"balance\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"metric-note\">8 movimientos registrados</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".balance > .metric-note"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"124\" text-anchor=\"end\" dominant-baseline=\"middle\">$0</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[y=\"124\"][x=\"54\"][text-anchor=\"end\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"86.66666666666667\" text-anchor=\"end\" dominant-baseline=\"middle\">$1K</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[y=\"86.66666666666667\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"49.33333333333334\" text-anchor=\"end\" dominant-baseline=\"middle\">$2K</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[y=\"49.33333333333334\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"12\" text-anchor=\"end\" dominant-baseline=\"middle\">$3K</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[y=\"12\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"93.3\" dy=\"0\">15–17</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"93.3\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"93.3\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"93.3\"][dy=\"14\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"157.89999999999998\" dy=\"0\">18–20</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"157.89999999999998\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"157.89999999999998\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"157.89999999999998\"][dy=\"14\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"222.5\" dy=\"0\">21–23</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"222.5\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"222.5\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"222.5\"][dy=\"14\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"287.09999999999997\" dy=\"0\">24–26</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"287.09999999999997\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"287.09999999999997\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"287.09999999999997\"][dy=\"14\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"351.7\" dy=\"0\">27</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"351.7\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"351.7\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"351.7\"][dy=\"14\"]:nth-child(2)"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"351.7\" dy=\"14\">1 día</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"351.7\"][dy=\"14\"]:nth-child(3)"
+            ]
+          }
+        ],
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ]
+      }
+    ]
+  },
+  {
+    "ancho": 1440,
+    "estado": "detalle de intervalos",
+    "axe": "4.14.0",
+    "infracciones": [],
+    "revision_manual": [
+      {
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "3:1",
+                  "fgColor": null,
+                  "fontSize": "31.2pt (41.6px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"layout\">",
+                    "target": [
+                      ".layout"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<h1 id=\"page-title\" tabindex=\"-1\">Resumen de caja</h1>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#page-title"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"layout\">",
+                    "target": [
+                      ".layout"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p>Claridad en cada movimiento.</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".heading > p"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"layout\">",
+                    "target": [
+                      ".layout"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<h2>Indicadores financieros</h2>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".summary-heading > h2"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"layout\">",
+                    "target": [
+                      ".layout"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<span>Periodo del resumen</span>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "label > span"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"_r_0_\"><option value=\"all\">Todo el historial</option><option value=\"7\">Últimos 7 días</option><option value=\"30\">Últimos 30 días</option><option value=\"90\">Últimos 90 días</option></select>",
+                    "target": [
+                      "#_r_0_"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"_r_0_\"><option value=\"all\">Todo el historial</option><option value=\"7\">Últimos 7 días</option><option value=\"30\">Últimos 30 días</option><option value=\"90\">Últimos 90 días</option></select>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#_r_0_"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.4pt (12.48px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<h2>Balance neto acumulado</h2>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".balance > .metric-top > h2"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "3:1",
+                  "fgColor": null,
+                  "fontSize": "33.6pt (44.8px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"figure\" data-testid=\"balance\">$4,820.50</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "p[data-testid=\"balance\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"metric-note\">8 movimientos registrados</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".balance > .metric-note"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"124\" text-anchor=\"end\" dominant-baseline=\"middle\">$0</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[y=\"124\"][x=\"54\"][text-anchor=\"end\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"86.66666666666667\" text-anchor=\"end\" dominant-baseline=\"middle\">$1K</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[y=\"86.66666666666667\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"49.33333333333334\" text-anchor=\"end\" dominant-baseline=\"middle\">$2K</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[y=\"49.33333333333334\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"12\" text-anchor=\"end\" dominant-baseline=\"middle\">$3K</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[y=\"12\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"93.3\" dy=\"0\">15–17</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"93.3\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"93.3\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"93.3\"][dy=\"14\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"157.89999999999998\" dy=\"0\">18–20</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"157.89999999999998\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"157.89999999999998\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"157.89999999999998\"][dy=\"14\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"222.5\" dy=\"0\">21–23</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"222.5\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"222.5\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"222.5\"][dy=\"14\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"287.09999999999997\" dy=\"0\">24–26</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"287.09999999999997\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"287.09999999999997\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"287.09999999999997\"][dy=\"14\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"351.7\" dy=\"0\">27</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"351.7\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"351.7\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"351.7\"][dy=\"14\"]:nth-child(2)"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"351.7\" dy=\"14\">1 día</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"351.7\"][dy=\"14\"]:nth-child(3)"
+            ]
+          }
+        ],
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ]
+      }
+    ]
+  },
+  {
+    "ancho": 1440,
+    "estado": "aviso de futuras en resumen",
+    "axe": "4.14.0",
+    "infracciones": [],
+    "revision_manual": [
+      {
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "3:1",
+                  "fgColor": null,
+                  "fontSize": "31.2pt (41.6px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"layout\">",
+                    "target": [
+                      ".layout"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<h1 id=\"page-title\" tabindex=\"-1\">Resumen de caja</h1>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#page-title"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"layout\">",
+                    "target": [
+                      ".layout"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p>Claridad en cada movimiento.</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".heading > p"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"layout\">",
+                    "target": [
+                      ".layout"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<h2>Indicadores financieros</h2>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".summary-heading > h2"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"layout\">",
+                    "target": [
+                      ".layout"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<span>Periodo del resumen</span>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "label > span"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"_r_0_\"><option value=\"all\">Todo el historial</option><option value=\"7\">Últimos 7 días</option><option value=\"30\">Últimos 30 días</option><option value=\"90\">Últimos 90 días</option></select>",
+                    "target": [
+                      "#_r_0_"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"_r_0_\"><option value=\"all\">Todo el historial</option><option value=\"7\">Últimos 7 días</option><option value=\"30\">Últimos 30 días</option><option value=\"90\">Últimos 90 días</option></select>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#_r_0_"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"layout\">",
+                    "target": [
+                      ".layout"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"metric-note period-note\" role=\"status\">1 movimiento con fecha posterior a hoy no incluido en este periodo.</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".period-note"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.4pt (12.48px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<h2>Balance neto del periodo</h2>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".balance > .metric-top > h2"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "3:1",
+                  "fgColor": null,
+                  "fontSize": "33.6pt (44.8px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"figure\" data-testid=\"balance\">$6,390.50</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "p[data-testid=\"balance\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"metric balance\">",
+                    "target": [
+                      ".balance"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p class=\"metric-note\">5 movimientos registrados</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".balance > .metric-note"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"124\" text-anchor=\"end\" dominant-baseline=\"middle\">$0</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[x=\"54\"][y=\"124\"][text-anchor=\"end\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"86.66666666666667\" text-anchor=\"end\" dominant-baseline=\"middle\">$1K</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[y=\"86.66666666666667\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"49.33333333333334\" text-anchor=\"end\" dominant-baseline=\"middle\">$2K</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[y=\"49.33333333333334\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<text x=\"54\" y=\"12\" text-anchor=\"end\" dominant-baseline=\"middle\">$3K</text>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "text[y=\"12\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"101.375\" dy=\"0\">21–22</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"101.375\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"101.375\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"101.375\"][dy=\"14\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"182.125\" dy=\"0\">23–24</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"182.125\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"182.125\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"182.125\"][dy=\"14\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"262.875\" dy=\"0\">25–26</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"262.875\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"262.875\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"262.875\"][dy=\"14\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"343.625\" dy=\"0\">27</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"343.625\"][dy=\"0\"]"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"343.625\" dy=\"14\">nov</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"343.625\"][dy=\"14\"]:nth-child(2)"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": "imgNode",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined because element contains an image node",
+                "relatedNodes": [
+                  {
+                    "html": "<svg class=\"flow-svg\" viewBox=\"0 0 394 183\" role=\"img\" aria-labelledby=\"_r_2_\" aria-describedby=\"_r_3_\">",
+                    "target": [
+                      ".flow-svg"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+            "html": "<tspan x=\"343.625\" dy=\"14\">1 día</tspan>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "tspan[x=\"343.625\"][dy=\"14\"]:nth-child(3)"
+            ]
+          }
+        ],
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ]
+      }
+    ]
+  },
+  {
+    "ancho": 1440,
+    "estado": "aviso de futuras en historial",
+    "axe": "4.14.0",
+    "infracciones": [],
+    "revision_manual": [
+      {
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "3:1",
+                  "fgColor": null,
+                  "fontSize": "31.2pt (41.6px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"layout\">",
+                    "target": [
+                      ".layout"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<h1 id=\"page-title\" tabindex=\"-1\">Movimientos</h1>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#page-title"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background gradient",
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"layout\">",
+                    "target": [
+                      ".layout"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "html": "<p>Consulta y administra tu historial.</p>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              ".heading > p"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select><option value=\"\">Todos</option><option value=\"income\">Ingresos</option><option value=\"expense\">Gastos</option></select>",
+                    "target": [
+                      "label:nth-child(3) > select"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select><option value=\"\">Todos</option><option value=\"income\">Ingresos</option><option value=\"expense\">Gastos</option></select>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "label:nth-child(3) > select"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select>",
+                    "target": [
+                      "label:nth-child(4) > select"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "label:nth-child(4) > select"
+            ]
+          },
+          {
+            "all": [],
+            "any": [
+              {
+                "data": {
+                  "bgColor": null,
+                  "colorParse": null,
+                  "contrastRatio": 0,
+                  "expectedContrastRatio": "4.5:1",
+                  "fgColor": null,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "shadowColor": null
+                },
+                "id": "color-contrast",
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image",
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"_r_5_\"><option value=\"all\">Todo el historial</option><option value=\"7\">Últimos 7 días</option><option value=\"30\">Últimos 30 días</option><option value=\"90\">Últimos 90 días</option></select>",
+                    "target": [
+                      "#_r_5_"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "html": "<select id=\"_r_5_\"><option value=\"all\">Todo el historial</option><option value=\"7\">Últimos 7 días</option><option value=\"30\">Últimos 30 días</option><option value=\"90\">Últimos 90 días</option></select>",
+            "impact": "serious",
+            "none": [],
+            "target": [
+              "#_r_5_"
+            ]
+          }
+        ],
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "elemento": "Fechas SVG y contexto del flujo",
+    "token_texto": "text-secondary",
+    "token_fondo": "bg-surface",
+    "ratio": 8.73
+  },
+  {
+    "elemento": "Aviso de futuras en resumen",
+    "token_texto": "text-secondary",
+    "token_fondo": "bg-canvas",
+    "ratio": 9.79
+  },
+  {
+    "elemento": "Aviso de futuras en historial",
+    "token_texto": "text-secondary",
+    "token_fondo": "bg-surface",
+    "ratio": 8.73
+  }
+]

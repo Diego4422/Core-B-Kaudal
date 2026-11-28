@@ -1,5 +1,7 @@
 # Auditoría · Kaudal Dashboard V2 · Orden 021
 
+Esta auditoría registra la entrega inicial. Consulta el [cierre 021-C](Cierre-021-C/README.md) para los resultados y gráficos corregidos.
+
 Compilación local servida por Vite en 127.0.0.1:8771. Chromium 157.0.8103.78.
 
 | Validación | Resultado |

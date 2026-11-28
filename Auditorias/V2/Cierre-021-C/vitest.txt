@@ -1,0 +1,14 @@
+npm notice run kaudal-dashboard@2.0.0 test
+npm notice run vitest run
+
+ RUN  v5.1.2 /home/diego/Documents/Codex/2026-11-17/contexto-inicial-proyecto-core-a-v1/outputs/Core-B-Kaudal/V2-React-App
+
+
+ Test Files  5 passed (5)
+      Tests  84 passed (84)
+   Start at  21:35:28
+   Duration  3.52s (tests 64%, import 18%, environment 15%, transform 2%, worker 1%)
+
+    Isolate  5 workers spawned · ~191ms startup each (spawn + environment, per file)
+             at least ~763ms faster with isolate: false — reuses workers across files instead of one per file
+

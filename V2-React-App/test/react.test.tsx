@@ -128,7 +128,7 @@ describe('Dashboard de V2', () => {
     expect(screen.getByTestId('balance')).toHaveTextContent('$54.70');
     const spend = screen.getByRole('region', { name: 'Gastos por categoría' });
     expect(within(spend).getByText('$25.50')).toBeVisible();
-    expect(within(spend).getByText(/100 %/)).toBeVisible();
+    expect(within(spend).getByText(/100\.00 %/)).toBeVisible();
     expect(JSON.parse(store.raw() ?? '').transactions).toHaveLength(2);
     expect(store.writes()).toBe(2);
   });
@@ -278,6 +278,79 @@ describe('useTransactions', () => {
     expect(result.current.snapshot?.persistence).toBe('temporary');
     expect(result.current.snapshot?.transactions).toHaveLength(1);
     expect(store.raw()).toBe(raw);
+    expect(store.writes()).toBe(0);
+  });
+});
+
+describe('Regresiones visuales y de periodo · Orden 021-C', () => {
+  it('dibuja cada gasto de ejemplo como fracción del total antes de redondear el texto', () => {
+    renderApp();
+    const spend = screen.getByRole('region', { name: 'Gastos por categoría' });
+    const amounts = [
+      ['Equipo y honorarios', 154000, '58.57 %'],
+      ['Operación', 48000, '18.25 %'],
+      ['Marketing', 42000, '15.97 %'],
+      ['Software y herramientas', 18950, '7.21 %'],
+    ] as const;
+    for (const [label, cents, text] of amounts) {
+      const row = within(spend).getByText(label).closest('li');
+      if (!row) throw new Error('No se encontró la categoría.');
+      expect(within(row).getByText(text)).toBeVisible();
+      const width = Number(row.querySelector('.spend-value')?.getAttribute('width'));
+      expect(width).toBeCloseTo((cents / 262950) * 100, 10);
+      expect(width).not.toBe(Number.parseFloat(text));
+    }
+  });
+
+  it('etiqueta intervalos de varios años y mantiene montos exactos en el detalle', async () => {
+    const { user } = renderApp(
+      historyJson([
+        record(1, { date: '2023-12-31', amountCents: 111 }),
+        record(2, { date: '2026-01-04', type: 'expense', category: 'other', amountCents: 777 }),
+      ]),
+    );
+    const flow = screen.getByRole('region', { name: 'Flujo de caja' });
+    expect(within(flow).getByText(/Totales por intervalo/)).toBeVisible();
+    const labels = [...flow.querySelectorAll('.flow-interval')].map((node) =>
+      [...node.querySelectorAll('tspan')].map(({ textContent }) => textContent),
+    );
+    expect(labels[0]).toEqual(['31 dic', '2023', '–1 may', '2024']);
+    expect(labels.at(-1)).toEqual(['6 sep', '2025', '–4 ene', '2026', 'Parcial']);
+    expect(new Set(labels.map((line) => line.join(' '))).size).toBe(6);
+    await user.click(within(flow).getByText('Ver importes del flujo'));
+    const row = within(flow)
+      .getByRole('rowheader', { name: /Parcial \(121 días\)/ })
+      .closest('tr');
+    if (!row) throw new Error('No aparece el intervalo parcial en la tabla.');
+    expect(within(row).getByRole('cell', { name: '$7.77' })).toBeVisible();
+  });
+
+  it('avisa de futuras excluidas en ambas vistas y conserva los registros al volver al acumulado', async () => {
+    const original = historyJson([
+      record(1, { description: 'Movimiento de hoy', amountCents: 300 }),
+      record(2, { description: 'Movimiento futuro A', date: '2026-11-28', amountCents: 100 }),
+      record(3, { description: 'Movimiento futuro B', date: '2026-11-29', amountCents: 200 }),
+    ]);
+    const { user, store } = renderApp(original);
+    const notice = '2 movimientos con fecha posterior a hoy no incluidos en este periodo.';
+    expect(screen.queryByText(notice)).not.toBeInTheDocument();
+    expect(screen.getByTestId('balance')).toHaveTextContent('$6.00');
+
+    await user.selectOptions(screen.getByLabelText('Periodo del resumen'), '7');
+    expect(screen.getByText(notice)).toBeVisible();
+    expect(screen.getByTestId('balance')).toHaveTextContent('$3.00');
+    await user.selectOptions(screen.getByLabelText('Periodo del resumen'), 'all');
+    expect(screen.queryByText(notice)).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Movimientos' }));
+    expect(screen.getByText('Movimiento futuro A')).toBeVisible();
+    await user.selectOptions(screen.getByLabelText('Periodo del historial'), '90');
+    expect(screen.getByText(notice)).toBeVisible();
+    expect(screen.queryByText('Movimiento futuro A')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Limpiar filtros' }));
+    expect(screen.queryByText(notice)).not.toBeInTheDocument();
+    expect(screen.getByText('Movimiento futuro A')).toBeVisible();
+    expect(store.raw()).toBe(original);
     expect(store.writes()).toBe(0);
   });
 });

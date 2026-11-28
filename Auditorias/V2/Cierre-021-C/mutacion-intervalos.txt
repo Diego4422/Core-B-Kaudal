@@ -1,0 +1,93 @@
+Orden 021-C · Asignación temporal de céntimos
+
+Mutación deliberada: desplazar cada movimiento al intervalo siguiente de forma circular. El total agregado no cambia.
+Original: const group = groups[Math.floor((ordinal(date) - start) / width)];
+Mutación: const group = groups[(Math.floor((ordinal(date) - start) / width) + 1) % groups.length];
+Comando: ./node_modules/.bin/vitest run test/reporting.test.ts -t asigna céntimos exactos|agrupa todas las fechas
+
+FASE ROJA (código 1)
+
+ RUN  v5.1.2 /home/diego/Documents/Codex/2026-11-17/contexto-inicial-proyecto-core-a-v1/outputs/Core-B-Kaudal/V2-React-App
+
+ ❯ test/reporting.test.ts (7 tests | 1 failed | 5 skipped) 13ms
+   ❯ Asignación exacta a intervalos (2)
+     × asigna céntimos exactos en ambos bordes de cada intervalo y excluye los días externos 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/reporting.test.ts > Asignación exacta a intervalos > asigna céntimos exactos en ambos bordes de cada intervalo y excluye los días externos
+AssertionError: expected [ { from: '2026-11-21', …(5) }, …(3) ] to deeply equal [ { from: '2026-11-21', …(5) }, …(3) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "days": 2,
+-     "expense": 33,
++     "expense": 7,
+      "from": "2026-11-21",
+-     "income": 103,
++     "income": 432,
+      "partial": false,
+      "to": "2026-11-22",
+    },
+    {
+      "days": 2,
+-     "expense": 44,
++     "expense": 33,
+      "from": "2026-11-23",
+-     "income": 2501,
++     "income": 103,
+      "partial": false,
+      "to": "2026-11-24",
+    },
+    {
+      "days": 2,
+-     "expense": 300,
++     "expense": 44,
+      "from": "2026-11-25",
+-     "income": 562,
++     "income": 2501,
+      "partial": false,
+      "to": "2026-11-26",
+    },
+    {
+      "days": 1,
+-     "expense": 7,
++     "expense": 300,
+      "from": "2026-11-27",
+-     "income": 432,
++     "income": 562,
+      "partial": true,
+      "to": "2026-11-27",
+    },
+  ]
+
+ ❯ test/reporting.test.ts:64:42
+     62|     ];
+     63|
+     64|     expect(groupFlow(entries, '7', now)).toEqual([
+       |                                          ^
+     65|       { from: '2026-11-21', to: '2026-11-22', days: 2, partial: false,…
+     66|       { from: '2026-11-23', to: '2026-11-24', days: 2, partial: false,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 5 skipped (7)
+   Start at  21:33:39
+   Duration  264ms (import 56%, transform 33%, tests 9%, worker 3%)
+
+
+FASE VERDE, CON FUENTE RESTAURADA (código 0)
+
+ RUN  v5.1.2 /home/diego/Documents/Codex/2026-11-17/contexto-inicial-proyecto-core-a-v1/outputs/Core-B-Kaudal/V2-React-App
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 5 skipped (7)
+   Start at  21:33:40
+   Duration  228ms (import 75%, transform 17%, tests 4%, worker 3%)
+

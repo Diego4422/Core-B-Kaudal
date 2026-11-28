@@ -17,9 +17,9 @@ La comprobación de la referencia evita sembrar dos veces durante el ciclo doble
 
 ## Indicadores y gráficos
 
-El periodo **Todo el historial** muestra el balance acumulado. Los periodos de 7, 30 y 90 días incluyen hoy y etiquetan el neto como **Balance neto del periodo**. Los movimientos válidos ya persistidos después de hoy siguen en el historial acumulado. En Movimientos, aplicar filtros muestra el **Neto filtrado** de la selección y conserva el periodo que estaba activo en Resumen.
+El periodo **Todo el historial** muestra el balance acumulado. Los periodos de 7, 30 y 90 días incluyen hoy y etiquetan el neto como **Balance neto del periodo**. Los movimientos válidos ya persistidos después de hoy siguen en el historial acumulado. Resumen y Movimientos muestran cuántos se excluyen al elegir un periodo limitado. En Movimientos, aplicar filtros muestra el **Neto filtrado** de la selección y conserva el periodo que estaba activo en Resumen.
 
-El gráfico de flujo agrupa ingresos y gastos hasta en seis intervalos. Usa etiquetas compactas para el eje y un detalle tabular desplegable con importes exactos. Los gastos se ordenan por categoría y cada fila muestra el importe, el porcentaje del total y una barra SVG proporcional a la categoría de mayor gasto. Las barras redundantes de las filas se ocultan a tecnologías asistivas porque los valores están disponibles como texto. Los cálculos monetarios se mantienen en céntimos.
+El gráfico de flujo agrupa ingresos y gastos en un máximo de seis intervalos y excluye las fechas fuera de la ventana seleccionada. Los rótulos muestran el inicio y el final del intervalo, el año cuando el conjunto abarca varios años y la duración o la marca «Parcial» cuando el tramo es más corto. Cada par de barras representa totales del intervalo. El detalle tabular conserva los importes exactos y la duración de los tramos parciales. Los gastos se ordenan por categoría. El ancho de cada barra SVG equivale a sus céntimos divididos entre el gasto total. La etiqueta se redondea por separado con aritmética entera y muestra dos decimales en la configuración es-PE. Las barras redundantes de las filas se ocultan a tecnologías asistivas porque los valores están disponibles como texto. Los cálculos monetarios se mantienen en céntimos.
 
 ## Protección de datos y R-01
 

@@ -431,6 +431,12 @@ legend {
 .expense-marker {
   background: var(--status-expense);
 }
+.flow-caption {
+  margin-block-start: 0.4rem;
+}
+.period-note {
+  margin-block: 0.5rem;
+}
 .flow-svg {
   display: block;
   inline-size: 100%;

@@ -5,7 +5,7 @@ import type { Period } from '../reporting';
 import type { Transaction } from '../schemas/transaction.schema';
 import { FlowChart, SpendChart } from './Charts';
 import { Icon } from './Icon';
-import { PeriodSelect } from './PeriodSelect';
+import { PeriodExclusions, PeriodSelect } from './PeriodSelect';
 import { Empty, TransactionTable } from './Transactions';
 
 export function Summary({
@@ -31,6 +31,7 @@ export function Summary({
           <h2>Indicadores financieros</h2>
           <PeriodSelect label="Periodo del resumen" value={period} onChange={onPeriod} />
         </div>
+        <PeriodExclusions entries={transactions} period={period} now={now} />
         <div className="metrics">
           <article className="metric balance">
             <div className="metric-top">

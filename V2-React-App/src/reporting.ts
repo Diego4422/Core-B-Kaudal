@@ -26,37 +26,57 @@ function fromOrdinal(day: number) {
   return new Date(day * dayMs).toISOString().slice(0, 10);
 }
 
+function periodBounds(period: Exclude<Period, 'all'>, now: Date) {
+  return { from: dateDaysAgo(now, Number(period) - 1), to: getLocalTodayIso(now) };
+}
+
 export function byPeriod(entries: readonly Transaction[], period: Period, now: Date) {
   if (period === 'all') return entries;
+  const { from, to } = periodBounds(period, now);
+  return entries.filter(({ date }) => date >= from && date <= to);
+}
+
+export function excludedFutureCount(entries: readonly Transaction[], period: Period, now: Date) {
+  if (period === 'all') return 0;
   const today = getLocalTodayIso(now);
-  const start = dateDaysAgo(now, Number(period) - 1);
-  return entries.filter(({ date }) => date >= start && date <= today);
+  return entries.filter(({ date }) => date > today).length;
 }
 
 export function groupFlow(entries: readonly Transaction[], period: Period, now: Date) {
-  if (!entries.length) return [];
-  const [start, end] =
-    period === 'all'
-      ? entries.reduce<[number, number]>(
-          ([first, last], { date }) => {
-            const day = ordinal(date);
-            return [Math.min(first, day), Math.max(last, day)];
-          },
-          [Infinity, -Infinity],
-        )
-      : [ordinal(dateDaysAgo(now, Number(period) - 1)), ordinal(getLocalTodayIso(now))];
+  const selected = byPeriod(entries, period, now);
+  if (!selected.length) return [];
+  const bounds = period === 'all' ? null : periodBounds(period, now);
+  const [start, end] = bounds
+    ? [ordinal(bounds.from), ordinal(bounds.to)]
+    : selected.reduce<[number, number]>(
+        ([first, last], { date }) => {
+          const day = ordinal(date);
+          return [Math.min(first, day), Math.max(last, day)];
+        },
+        [Infinity, -Infinity],
+      );
 
   const span = end - start + 1;
   const width = Math.ceil(span / 6);
-  const groups = Array.from({ length: Math.ceil(span / width) }, (_, i) => ({
-    from: fromOrdinal(start + i * width),
-    to: fromOrdinal(Math.min(end, start + (i + 1) * width - 1)),
-    income: 0,
-    expense: 0,
-  }));
+  const groups = Array.from({ length: Math.ceil(span / width) }, (_, i) => {
+    const from = start + i * width;
+    const to = Math.min(end, from + width - 1);
+    const days = to - from + 1;
+    return {
+      from: fromOrdinal(from),
+      to: fromOrdinal(to),
+      days,
+      partial: days < width,
+      income: 0,
+      expense: 0,
+    };
+  });
+
   // Los subconjuntos heredan el límite absoluto verificado por el núcleo.
-  for (const { type, amountCents, date } of entries)
-    groups[Math.floor((ordinal(date) - start) / width)][type] += amountCents;
+  for (const { type, amountCents, date } of selected) {
+    const group = groups[Math.floor((ordinal(date) - start) / width)];
+    if (group) group[type] += amountCents;
+  }
   return groups;
 }
 
@@ -77,12 +97,21 @@ export function spendByCategory(entries: readonly Transaction[]) {
     amounts.set(category, (amounts.get(category) ?? 0) + amountCents);
     total += amountCents;
   }
+  if (total === 0) return [];
+  const denominator = BigInt(total);
   return categoryIds
     .filter((id) => amounts.has(id))
     .map((id) => {
       const cents = amounts.get(id) ?? 0;
-      const fraction = Number((BigInt(cents) * 10_000n) / BigInt(total)) / 100;
-      return { id, label: categories[id].label, cents, fraction };
+      const scaled = BigInt(cents) * 10_000n;
+      return {
+        id,
+        label: categories[id].label,
+        cents,
+        proportion: cents / total,
+        percentage: Number((scaled + denominator / 2n) / denominator) / 100,
+        belowHundredth: scaled < denominator,
+      };
     })
     .sort((left, right) => right.cents - left.cents);
 }

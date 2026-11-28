@@ -9,7 +9,10 @@ import { Empty } from './Transactions';
 
 const divisor = 100;
 const short = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
-const percent = new Intl.NumberFormat('es-PE', { maximumFractionDigits: 2 });
+const percent = new Intl.NumberFormat('es-PE', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
 
 function axisLabel(cents: number) {
   return cents >= 100_000
@@ -17,8 +20,34 @@ function axisLabel(cents: number) {
     : formatUsd(cents).replace(/\.00$/, '');
 }
 
-function shortDate(date: string) {
-  return formatLocalDate(date).split(' ').slice(0, 2).join(' ');
+type Interval = ReturnType<typeof groupFlow>[number];
+
+function duration(days: number) {
+  return `${days} ${days === 1 ? 'día' : 'días'}`;
+}
+
+function intervalLines(group: Interval, showYears: boolean) {
+  const [firstDay, firstMonth, firstYear] = formatLocalDate(group.from).split(' ');
+  const [lastDay, lastMonth, lastYear] = formatLocalDate(group.to).split(' ');
+
+  let lines: string[];
+  if (firstYear !== lastYear) {
+    lines = [`${firstDay} ${firstMonth}`, firstYear, `–${lastDay} ${lastMonth}`, lastYear];
+  } else if (firstMonth !== lastMonth) {
+    lines = [`${firstDay} ${firstMonth}`, `–${lastDay} ${lastMonth}`];
+  } else {
+    lines = [firstDay === lastDay ? firstDay : `${firstDay}–${lastDay}`, firstMonth];
+  }
+
+  if (showYears && firstYear === lastYear) lines.push(firstYear);
+  if (group.partial) lines.push(group.days < 100 ? duration(group.days) : 'Parcial');
+  return lines;
+}
+
+function intervalLabel(group: Interval) {
+  const from = formatLocalDate(group.from);
+  const range = group.from === group.to ? from : `${from} – ${formatLocalDate(group.to)}`;
+  return group.partial ? `${range} · Parcial (${duration(group.days)})` : range;
 }
 
 export function FlowChart({
@@ -42,6 +71,9 @@ export function FlowChart({
   const floor = 124;
   const slot = plotWidth / Math.max(1, groups.length);
   const barWidth = Math.min(27, slot / 3);
+  const multipleYears = groups[0]?.from.slice(0, 4) !== groups.at(-1)?.to.slice(0, 4);
+  const labels = groups.map((group) => intervalLines(group, multipleYears));
+  const height = 155 + 14 * (Math.max(1, ...labels.map((lines) => lines.length)) - 1);
   const types = ['income', 'expense'] as const;
   return (
     <section className="panel chart flow-chart" aria-labelledby={heading}>
@@ -68,17 +100,20 @@ export function FlowChart({
               Gastos
             </span>
           </div>
+          <p className="metric-note flow-caption">
+            Totales por intervalo. La duración identifica los intervalos parciales.
+          </p>
           <svg
             className="flow-svg"
-            viewBox="0 0 394 155"
+            viewBox={`0 0 394 ${height}`}
             role="img"
             aria-labelledby={label}
             aria-describedby={desc}
           >
             <title id={label}>Flujo de caja en USD</title>
             <desc id={desc}>
-              Barras agrupadas de ingresos y gastos en USD. Los importes exactos están disponibles
-              debajo del gráfico.
+              Totales de ingresos y gastos por intervalo en USD. El detalle incluye fechas,
+              intervalos parciales e importes exactos.
             </desc>
             {ticks.map((tick) => {
               const y = floor - (tick / top) * plotHeight;
@@ -107,12 +142,16 @@ export function FlowChart({
                         height={height}
                         rx="2"
                       >
-                        <title>{`${kind === 'income' ? 'Ingresos' : 'Gastos'} de ${formatLocalDate(group.from)} a ${formatLocalDate(group.to)}: ${formatUsd(group[kind])}`}</title>
+                        <title>{`${kind === 'income' ? 'Ingresos' : 'Gastos'} · ${intervalLabel(group)} · ${formatUsd(group[kind])}`}</title>
                       </rect>
                     );
                   })}
-                  <text x={x} y="146" textAnchor="middle">
-                    {shortDate(group.from)}
+                  <text className="flow-interval" x={x} y="146" textAnchor="middle">
+                    {labels[i].map((line, row) => (
+                      <tspan key={row} x={x} dy={row === 0 ? 0 : 14}>
+                        {line}
+                      </tspan>
+                    ))}
                   </text>
                 </g>
               );
@@ -132,10 +171,7 @@ export function FlowChart({
               <tbody>
                 {groups.map((group) => (
                   <tr key={group.from}>
-                    <th scope="row">
-                      {formatLocalDate(group.from)}
-                      {group.from !== group.to && <> – {formatLocalDate(group.to)}</>}
-                    </th>
+                    <th scope="row">{intervalLabel(group)}</th>
                     <td>{formatUsd(group.income)}</td>
                     <td>{formatUsd(group.expense)}</td>
                   </tr>
@@ -152,7 +188,6 @@ export function FlowChart({
 export function SpendChart({ entries }: { entries: readonly Transaction[] }) {
   const id = useId();
   const groups = spendByCategory(entries);
-  const max = groups[0]?.cents ?? 1;
   return (
     <section className="panel chart spend-chart" aria-labelledby={id}>
       <div className="panel-heading">
@@ -177,14 +212,14 @@ export function SpendChart({ entries }: { entries: readonly Transaction[] }) {
               <div className="spend-line">
                 <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
                   <rect width="100" height="6" className="spend-track" rx="1" />
-                  <rect
-                    width={(group.cents / max) * 100}
-                    height="6"
-                    className="spend-value"
-                    rx="1"
-                  />
+                  <rect width={group.proportion * 100} height="6" className="spend-value" rx="1" />
                 </svg>
-                <span>{group.fraction === 0 ? '< 0,01' : percent.format(group.fraction)} %</span>
+                <span>
+                  {group.belowHundredth
+                    ? `< ${percent.format(0.01)}`
+                    : percent.format(group.percentage)}{' '}
+                  %
+                </span>
               </div>
             </li>
           ))}

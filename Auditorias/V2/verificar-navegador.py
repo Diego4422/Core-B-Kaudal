@@ -343,4 +343,5 @@ def accessibility():
     print('Axe sin infracciones en',len(checks),'estados.')
 
 
-{'funcional':functional,'axe':accessibility}[args.suite]()
+if __name__ == '__main__':
+    {'funcional':functional,'axe':accessibility}[args.suite]()

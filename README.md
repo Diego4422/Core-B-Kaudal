@@ -7,9 +7,9 @@ Kaudal es una aplicación demostrativa para registrar ingresos y gastos en USD y
 | Versión | Alcance | Código y documentación | Evidencias |
 | --- | --- | --- | --- |
 | Kaudal Control V1 | Semanas 13–16 · TypeScript, Zod y Vitest | [V1-Core-TS](V1-Core-TS/README.md) · [Arquitectura](Documentacion/arquitectura-v1.md) | [Cierre 020-C](Auditorias/V1/Cierre-020-C/README.md) |
-| Kaudal Dashboard V2 | Semanas 17–20 · React, TypeScript, Zod y gráficos SVG | [V2-React-App](V2-React-App/README.md) · [Arquitectura](Documentacion/arquitectura-v2.md) | [Auditoría 021](Auditorias/V2/README.md) |
+| Kaudal Dashboard V2 | Semanas 17–20 · React, TypeScript, Zod y gráficos SVG | [V2-React-App](V2-React-App/README.md) · [Arquitectura](Documentacion/arquitectura-v2.md) | [Cierre 021-C](Auditorias/V2/Cierre-021-C/README.md) |
 
-![Kaudal Dashboard V2 con el balance, el flujo de caja y los gastos por categoría](Auditorias/V2/kaudal-v2-1440.png)
+![(Kaudal Dashboard V2) Flujo de caja por intervalos y proporción de gastos](Auditorias/V2/Cierre-021-C/kaudal-v2-graficos-1440.png)
 
 ## Ejecutar Kaudal Dashboard
 
@@ -21,4 +21,4 @@ npm ci
 npm run dev
 ```
 
-Abre la URL local de Vite. Cada versión funciona por separado y conserva su historial bajo una clave distinta. La V1 aprobada queda registrada en la etiqueta local `v1.0-kaudal`. [Captura móvil V2](Auditorias/V2/kaudal-v2-390.png)
+Abre la URL local de Vite. Cada versión funciona por separado y conserva su historial bajo una clave distinta. La V1 aprobada queda registrada en la etiqueta local `v1.0-kaudal`. [Gráficos en móvil](Auditorias/V2/Cierre-021-C/kaudal-v2-graficos-390.png)

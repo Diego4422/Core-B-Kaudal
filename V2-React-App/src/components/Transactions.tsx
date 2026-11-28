@@ -9,7 +9,7 @@ import type { Transaction } from '../schemas/transaction.schema';
 import { byPeriod } from '../reporting';
 import type { Period } from '../reporting';
 import { Icon } from './Icon';
-import { PeriodSelect } from './PeriodSelect';
+import { PeriodExclusions, PeriodSelect } from './PeriodSelect';
 
 export function Empty({ title, text }: { title: string; text: string }) {
   return (
@@ -157,6 +157,7 @@ export function Movements({
         </label>
         <PeriodSelect label="Periodo del historial" value={period} onChange={setPeriod} />
       </fieldset>
+      <PeriodExclusions entries={transactions} period={period} now={now} />
       <div className="history-meta">
         <p role="status">
           {active
