@@ -1,7 +1,7 @@
 npm notice run kaudal-dashboard@2.0.0 test:coverage
 npm notice run vitest run --coverage
 
- RUN  v5.1.2 /home/diego/Documents/Codex/2026-11-17/contexto-inicial-proyecto-core-a-v1/outputs/Core-B-Kaudal/V2-React-App
+ RUN  v5.1.2 V2-React-App
       Coverage enabled with v8
 
 

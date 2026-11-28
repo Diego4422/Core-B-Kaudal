@@ -1,0 +1,14 @@
+{
+  "credenciales_reconocibles_detectadas_arbol_e_historial": 0,
+  "rutas_locales_en_arbol_saneado": 0,
+  "archivos_privados_o_generados_en_arbol": 0,
+  "correos_detectados_en_archivos": "Identificadores paquete@versión en los registros de npm",
+  "commits_historicos_revisados": 6,
+  "archivos_con_rutas_del_equipo_en_historial_anterior": 24,
+  "correos_en_metadatos_git": {
+    "anonimizados_github": 1,
+    "otros": 0
+  },
+  "publicacion_del_historial_original": "Pendiente de autorizar un método que proteja las rutas antiguas",
+  "blobs_git_unicos_revisados_antes_del_commit": 270
+}

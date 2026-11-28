@@ -1,7 +1,7 @@
 npm notice run kaudal-control@1.0.0 test:coverage
 npm notice run vitest run --coverage
 
- RUN  v5.1.2 /home/diego/Documents/Codex/2026-11-17/contexto-inicial-proyecto-core-a-v1/outputs/Core-B-Kaudal/V1-Core-TS
+ RUN  v5.1.2 V1-Core-TS
       Coverage enabled with v8
 
 

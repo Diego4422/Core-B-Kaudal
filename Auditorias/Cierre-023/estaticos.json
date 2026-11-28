@@ -1,0 +1,60 @@
+{
+  "Kaudal-Control-V1": {
+    "archivos_verificados_por_https": 6,
+    "metadatos": [
+      "charset",
+      "description",
+      "theme-color",
+      "viewport"
+    ],
+    "favicon": true,
+    "robots": true,
+    "api_fuera_del_navegador": 404,
+    "contexto_seguro": true,
+    "navegador": "157.0.8103.78",
+    "clave_financiera": "kaudal_v1_data",
+    "fuente_local_activa": true,
+    "errores_consola": []
+  },
+  "Kaudal-Dashboard-V2": {
+    "archivos_verificados_por_https": 6,
+    "metadatos": [
+      "charset",
+      "description",
+      "theme-color",
+      "viewport"
+    ],
+    "favicon": true,
+    "robots": true,
+    "api_fuera_del_navegador": 404,
+    "contexto_seguro": true,
+    "navegador": "157.0.8103.78",
+    "clave_financiera": "kaudal_v2_data",
+    "fuente_local_activa": true,
+    "errores_consola": []
+  },
+  "Kaudal-Advanced-V3": {
+    "archivos_verificados_por_https": 11,
+    "metadatos": [
+      "charset",
+      "description",
+      "theme-color",
+      "viewport"
+    ],
+    "favicon": true,
+    "robots": true,
+    "api_fuera_del_navegador": 404,
+    "contexto_seguro": true,
+    "navegador": "157.0.8103.78",
+    "clave_financiera": "kaudal_v3_data",
+    "fuente_local_activa": true,
+    "worker": "/mockServiceWorker.js",
+    "api_simulada": {
+      "delete": 200,
+      "get": 200,
+      "historial_restaurado": true,
+      "post": 201
+    },
+    "errores_consola": []
+  }
+}

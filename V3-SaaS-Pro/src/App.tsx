@@ -418,6 +418,7 @@ export function App({ runtime }: { runtime: Runtime }) {
                   now={clock()}
                   preferences={preferences}
                   removeDisabled={busy || lockedWrites}
+                  reviewRequired={needsReview}
                   onRemove={(entry, trigger) => {
                     setFeedback('');
                     setPending({ kind: 'delete', trigger, entry });

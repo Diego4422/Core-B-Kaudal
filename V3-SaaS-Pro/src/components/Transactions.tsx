@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useStore } from 'zustand';
 import { categories, categoryIds, movementTypes, typeLabels } from '../domain/categories';
 import { summarize } from '../domain/calculations';
@@ -92,17 +93,24 @@ export function Movements({
   preferences,
   onRemove,
   removeDisabled = false,
+  reviewRequired,
 }: {
   transactions: readonly Transaction[];
   removeDisabled?: boolean;
+  reviewRequired: boolean;
   now: Date;
   preferences: PreferencesStore;
   onRemove: (entry: Transaction, trigger: HTMLButtonElement) => void;
 }) {
-  const period = useStore(preferences, (state) => state.historyPeriod);
+  const selectedPeriod = useStore(preferences, (state) => state.historyPeriod);
   const setPeriod = useStore(preferences, (state) => state.setHistoryPeriod);
-  const filters = useStore(preferences, (state) => state.filters);
+  const selectedFilters = useStore(preferences, (state) => state.filters);
   const setFilters = useStore(preferences, (state) => state.setFilters);
+  useEffect(() => {
+    if (reviewRequired) preferences.setState({ filters: emptyFilters, historyPeriod: 'all' });
+  }, [preferences, reviewRequired]);
+  const filters = reviewRequired ? emptyFilters : selectedFilters;
+  const period = reviewRequired ? 'all' : selectedPeriod;
   const active = hasFilters(filters) || period !== 'all';
   const shown = filterTransactions(byPeriod(transactions, period, now), filters);
   const count = shown.length === 1 ? '1 movimiento' : `${shown.length} movimientos`;
@@ -118,7 +126,7 @@ export function Movements({
           <Icon name="history" />
         </span>
       </div>
-      <fieldset className="filters">
+      <fieldset className="filters" disabled={reviewRequired}>
         <legend className="sr-only">Filtrar movimientos</legend>
         <label className="field search">
           <span>Buscar</span>
@@ -165,6 +173,9 @@ export function Movements({
         </label>
         <PeriodSelect label="Periodo del historial" value={period} onChange={setPeriod} />
       </fieldset>
+      {reviewRequired && (
+        <p className="metric-note">Se muestra el historial completo durante la revisión.</p>
+      )}
       <PeriodExclusions entries={transactions} period={period} now={now} />
       <div className="history-meta">
         <p role="status">

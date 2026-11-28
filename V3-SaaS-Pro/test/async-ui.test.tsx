@@ -199,6 +199,74 @@ describe('Estados de consulta y formulario mediante MSW', () => {
     expect(store.writes()).toBe(1);
   });
 
+  it('N-01 muestra todo el historial durante la revisión de un ingreso con respuesta perdida', async () => {
+    const expense = record(1, {
+      type: 'expense',
+      category: 'software',
+      description: 'Gasto reciente',
+    });
+    const olderIncome = record(2, {
+      date: '2026-10-01',
+      description: 'Ingreso anterior al filtro',
+    });
+    const { runtime, repo, user, store } = mount(historyJson([expense, olderIncome]));
+    await screen.findByTestId('balance');
+    await user.click(screen.getByRole('button', { name: 'Movimientos' }));
+    const history = within(screen.getByRole('region', { name: 'Historial de movimientos' }));
+    await user.selectOptions(history.getByLabelText('Tipo', { exact: true }), 'expense');
+    await user.selectOptions(history.getByLabelText('Categoría', { exact: true }), 'software');
+    await user.selectOptions(history.getByLabelText('Periodo del historial'), '7');
+    await user.type(history.getByRole('searchbox', { name: 'Buscar' }), 'Gasto');
+    expect(screen.getByText('Gasto reciente')).toBeVisible();
+    expect(screen.queryByText('Ingreso anterior al filtro')).not.toBeInTheDocument();
+
+    const dispatch = createDispatcher(repo);
+    server.use(
+      http.post(url, async ({ request }) => {
+        expect((await dispatch(request)).status).toBe(201);
+        return Response.error();
+      }),
+      http.get(url, () => new Response(null, { status: 500 })),
+    );
+    const dialog = await fill(user);
+    await user.click(dialog.getByRole('button', { name: 'Guardar movimiento' }));
+    expect(await dialog.findByRole('alert')).toHaveTextContent('sin confirmar');
+    expect(repo.read().transactions).toHaveLength(3);
+    await user.click(dialog.getByRole('button', { name: 'Revisar historial' }));
+
+    const controls = [
+      [history.getByRole('searchbox', { name: 'Buscar' }), ''],
+      [history.getByLabelText('Tipo', { exact: true }), ''],
+      [history.getByLabelText('Categoría', { exact: true }), ''],
+      [history.getByLabelText('Periodo del historial'), 'all'],
+    ] as const;
+    for (const [control, value] of controls) {
+      expect(control).toHaveValue(value);
+      expect(control).toBeDisabled();
+    }
+    expect(screen.getByText('Ingreso anterior al filtro')).toBeVisible();
+    expect(runtime.preferences.getState()).toMatchObject({
+      historyPeriod: 'all',
+      filters: { query: '', type: '', category: '' },
+    });
+
+    server.use(http.get(url, ({ request }) => dispatch(request)));
+    await user.click(screen.getByRole('button', { name: 'Consultar historial para recuperar' }));
+    expect(await screen.findByText('Borrador de demostración')).toBeVisible();
+    expect(runtime.client.getQueryData<History>(historyKey)).toEqual(repo.read());
+    await user.selectOptions(controls[1][0], 'expense');
+    expect(controls[1][0]).toHaveValue('');
+    expect(screen.getByText('Borrador de demostración')).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Volver al borrador' })).toBeDisabled();
+
+    await user.click(screen.getByRole('button', { name: 'Ya revisé el historial' }));
+    expect(controls[1][0]).toBeEnabled();
+    await user.click(screen.getByRole('button', { name: 'Volver al borrador' }));
+    expect(screen.getByRole('dialog')).toBeVisible();
+    expect(screen.getByLabelText('Descripción')).toHaveValue('Borrador de demostración');
+    expect(store.writes()).toBe(1);
+  });
+
   it('explica que la consulta manual lee esta sesión y mantiene la protección entre pestañas', async () => {
     const { runtime, user, store } = mount(historyJson([record()]));
     const balance = await screen.findByTestId('balance');

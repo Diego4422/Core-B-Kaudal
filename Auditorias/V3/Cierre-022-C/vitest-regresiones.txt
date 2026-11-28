@@ -1,7 +1,7 @@
 npm notice run kaudal-advanced@3.0.0 test
 npm notice run vitest run test/concurrency.test.tsx test/async-ui.test.tsx test/transport.test.ts test/api.test.ts
 
- RUN  v5.1.2 /home/diego/Documents/Codex/2026-11-17/contexto-inicial-proyecto-core-a-v1/outputs/Core-B-Kaudal/V3-SaaS-Pro
+ RUN  v5.1.2 V3-SaaS-Pro
 
 
  Test Files  4 passed (4)

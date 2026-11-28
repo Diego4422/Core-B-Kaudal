@@ -1,7 +1,7 @@
 npm notice run kaudal-control@1.0.0 test
 npm notice run vitest run
 
- RUN  v5.1.2 /home/diego/Documents/Codex/2026-11-17/contexto-inicial-proyecto-core-a-v1/outputs/Core-B-Kaudal/V1-Core-TS
+ RUN  v5.1.2 V1-Core-TS
 
 
  Test Files  3 passed (3)

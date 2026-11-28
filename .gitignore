@@ -4,3 +4,12 @@ coverage/
 *.log
 .DS_Store
 __pycache__/
+.cache/
+.wrangler/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key

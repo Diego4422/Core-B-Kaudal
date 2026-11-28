@@ -7,7 +7,7 @@ Comando: ./node_modules/.bin/vitest run test/reporting.test.ts -t asigna céntim
 
 FASE ROJA (código 1)
 
- RUN  v5.1.2 /home/diego/Documents/Codex/2026-11-17/contexto-inicial-proyecto-core-a-v1/outputs/Core-B-Kaudal/V2-React-App
+ RUN  v5.1.2 V2-React-App
 
  ❯ test/reporting.test.ts (7 tests | 1 failed | 5 skipped) 13ms
    ❯ Asignación exacta a intervalos (2)
@@ -83,7 +83,7 @@ AssertionError: expected [ { from: '2026-11-21', …(5) }, …(3) ] to deeply eq
 
 FASE VERDE, CON FUENTE RESTAURADA (código 0)
 
- RUN  v5.1.2 /home/diego/Documents/Codex/2026-11-17/contexto-inicial-proyecto-core-a-v1/outputs/Core-B-Kaudal/V2-React-App
+ RUN  v5.1.2 V2-React-App
 
 
  Test Files  1 passed (1)
