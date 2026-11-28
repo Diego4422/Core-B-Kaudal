@@ -1,0 +1,79 @@
+[
+  {
+    "elemento": "Texto secundario del balance, fondo más claro del arco",
+    "texto_o_borde": "#aabbd0",
+    "fondo": "#293a55",
+    "ratio": 5.86,
+    "umbral": 4.5
+  },
+  {
+    "elemento": "Título del balance, fondo más claro del arco",
+    "texto_o_borde": "#c7dcf5",
+    "fondo": "#293a55",
+    "ratio": 8.19,
+    "umbral": 4.5
+  },
+  {
+    "elemento": "Importe del balance, fondo más claro del arco",
+    "texto_o_borde": "#f4f7fb",
+    "fondo": "#293a55",
+    "ratio": 10.68,
+    "umbral": 3
+  },
+  {
+    "elemento": "Etiquetas SVG del flujo de caja",
+    "texto_o_borde": "#aabbd0",
+    "fondo": "#111c2e",
+    "ratio": 8.73,
+    "umbral": 4.5
+  },
+  {
+    "elemento": "Texto de los selectores",
+    "texto_o_borde": "#f4f7fb",
+    "fondo": "#080f1c",
+    "ratio": 17.84,
+    "umbral": 4.5
+  },
+  {
+    "elemento": "Indicador de los selectores",
+    "texto_o_borde": "#c7dcf5",
+    "fondo": "#080f1c",
+    "ratio": 13.68,
+    "umbral": 3
+  },
+  {
+    "elemento": "Borde de controles sobre la superficie elevada",
+    "texto_o_borde": "#6a87ad",
+    "fondo": "#1c2b43",
+    "ratio": 3.85,
+    "umbral": 3
+  },
+  {
+    "elemento": "Estado de transporte sobre el lienzo",
+    "texto_o_borde": "#8fafd4",
+    "fondo": "#080f1c",
+    "ratio": 8.44,
+    "umbral": 4.5
+  },
+  {
+    "elemento": "Error HTTP sobre panel",
+    "texto_o_borde": "#f87171",
+    "fondo": "#111c2e",
+    "ratio": 6.18,
+    "umbral": 4.5
+  },
+  {
+    "elemento": "Texto principal sobre el lienzo",
+    "texto_o_borde": "#f4f7fb",
+    "fondo": "#080f1c",
+    "ratio": 17.84,
+    "umbral": 4.5
+  },
+  {
+    "elemento": "Texto secundario sobre el lienzo",
+    "texto_o_borde": "#aabbd0",
+    "fondo": "#080f1c",
+    "ratio": 9.79,
+    "umbral": 4.5
+  }
+]

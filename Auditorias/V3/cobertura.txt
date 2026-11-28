@@ -1,0 +1,58 @@
+npm notice run kaudal-advanced@3.0.0 test:coverage
+npm notice run vitest run --coverage
+
+ RUN  v5.1.2 /home/diego/Documents/Codex/2026-11-17/contexto-inicial-proyecto-core-a-v1/outputs/Core-B-Kaudal/V3-SaaS-Pro
+      Coverage enabled with v8
+
+
+ Test Files  9 passed (9)
+      Tests  103 passed (103)
+   Start at  22:09:32
+   Duration  11.66s (tests 70%, import 15%, environment 13%, worker 2%, transform 1%)
+
+    Isolate  9 workers spawned · ~242ms startup each (spawn + environment, per file)
+             at least ~1.94s faster with isolate: false — reuses workers across files instead of one per file
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |    90.3 |    85.63 |   91.02 |   91.46 |                   
+ src               |   84.55 |    84.65 |   84.41 |   85.71 |                   
+  App.tsx          |   92.68 |    90.72 |   95.83 |   95.89 | 111,128,158       
+  bootstrap.ts     |       0 |        0 |       0 |       0 | 10-26             
+  main.ts          |       0 |        0 |     100 |       0 | 6-11              
+  mount.tsx        |       0 |        0 |       0 |       0 | 8-30              
+  preferences.ts   |   66.66 |      100 |   76.92 |   66.66 | 35-50             
+  reporting.ts     |     100 |     87.5 |     100 |     100 | 78-87,105         
+  runtime.ts       |    90.9 |       50 |   85.71 |    90.9 | 25                
+  state.ts         |   93.65 |       90 |   83.33 |   96.36 | 15-16             
+ src/api           |   91.48 |    82.29 |   94.28 |   92.06 |                   
+  client.ts        |   91.17 |    67.74 |     100 |   93.75 | 59,66             
+  dispatch.ts      |   89.36 |    90.69 |   88.88 |   88.09 | 39-40,50-51,94    
+  repository.ts    |   91.11 |    86.36 |   91.66 |    92.1 | 13,61-62          
+ src/components    |   95.78 |    91.03 |    94.2 |   97.53 |                   
+  Charts.tsx       |     100 |    97.22 |     100 |     100 | 218               
+  ...irmDialog.tsx |   93.75 |    83.33 |     100 |     100 | 25                
+  Dialog.tsx       |   94.73 |     62.5 |     100 |     100 | 31-35,48          
+  EntryDialog.tsx  |     100 |    97.87 |     100 |     100 | 143               
+  PeriodSelect.tsx |     100 |    66.66 |     100 |     100 | 24,50             
+  Simulation.tsx   |   45.45 |       50 |   42.85 |   42.85 | 16-36             
+  Skeleton.tsx     |     100 |       75 |     100 |     100 | 4                 
+  Transactions.tsx |     100 |    91.66 |     100 |     100 | 136-150           
+ src/hooks         |   92.72 |       75 |     100 |   95.74 |                   
+  useHistory.ts    |   92.72 |       75 |     100 |   95.74 | 58-59             
+ src/mocks         |    42.1 |        0 |      75 |    42.1 |                   
+  browser.ts       |       0 |        0 |       0 |       0 | 6-28              
+ src/schemas       |      96 |    83.33 |     100 |     100 |                   
+  ...ion.schema.ts |      96 |    83.33 |     100 |     100 | 66                
+ src/storage       |   94.36 |    88.09 |      90 |   96.82 |                   
+  ...ageManager.ts |   94.36 |    88.09 |      90 |   96.82 | 31,51             
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 90.3% ( 745/825 )
+Branches     : 85.63% ( 483/564 )
+Functions    : 91.02% ( 213/234 )
+Lines        : 91.46% ( 664/726 )
+================================================================================

@@ -1,0 +1,89 @@
+{
+  "modo": "Vite dev · React Profiler",
+  "chromium": "157.0.8103.78",
+  "acciones": [
+    "carga",
+    "navegación ida y vuelta",
+    "modal",
+    "alta confirmada"
+  ],
+  "commits": [
+    {
+      "actualDuration": 17.299999999813735,
+      "baseDuration": 11.5,
+      "duration": 18,
+      "phase": "mount",
+      "startTime": 266
+    },
+    {
+      "actualDuration": 22.699999999720603,
+      "baseDuration": 21,
+      "duration": 22.899999999906868,
+      "phase": "update",
+      "startTime": 326.8000000002794
+    },
+    {
+      "actualDuration": 13.299999999813735,
+      "baseDuration": 13.100000000093132,
+      "duration": 13.600000000093132,
+      "phase": "update",
+      "startTime": 429.8000000002794
+    },
+    {
+      "actualDuration": 14.5,
+      "baseDuration": 14.100000000558794,
+      "duration": 14.899999999906868,
+      "phase": "update",
+      "startTime": 492.40000000037253
+    },
+    {
+      "actualDuration": 11.199999999720603,
+      "baseDuration": 12.899999999906868,
+      "duration": 11.399999999906868,
+      "phase": "update",
+      "startTime": 559.2000000001863
+    },
+    {
+      "actualDuration": 19,
+      "baseDuration": 18.800000000279397,
+      "duration": 19,
+      "phase": "update",
+      "startTime": 597.2000000001863
+    },
+    {
+      "actualDuration": 3,
+      "baseDuration": 16.299999999813735,
+      "duration": 3.1000000000931323,
+      "phase": "nested-update",
+      "startTime": 635.6000000000931
+    },
+    {
+      "actualDuration": 2,
+      "baseDuration": 15.399999999906868,
+      "duration": 2.1000000000931323,
+      "phase": "update",
+      "startTime": 717.2000000001863
+    },
+    {
+      "actualDuration": 1.7999999998137355,
+      "baseDuration": 15.199999999720603,
+      "duration": 1.7999999998137355,
+      "phase": "update",
+      "startTime": 720.7000000001863
+    },
+    {
+      "actualDuration": 15.900000000372529,
+      "baseDuration": 17.30000000121072,
+      "duration": 15.900000000372529,
+      "phase": "update",
+      "startTime": 729
+    },
+    {
+      "actualDuration": 13,
+      "baseDuration": 14.500000000465661,
+      "duration": 13.100000000093132,
+      "phase": "update",
+      "startTime": 761.5
+    }
+  ]
+}

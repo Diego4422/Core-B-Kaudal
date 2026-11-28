@@ -1,0 +1,54 @@
+{
+  "versiones_aprobadas": {
+    "v1.0-kaudal": {
+      "commit": "9d1aebe69b949fb698e847140472139170179ea2",
+      "arbol": "aa0337ae8b4035a5bb0c72102e2647b92aca50f1"
+    },
+    "v2.0-kaudal": {
+      "commit": "6caa7551b0cc75667f78ab13001eec45cb73451a",
+      "arbol": "aebde65bc8f4fd6417e4ffd064a09fe1378f4b47"
+    }
+  },
+  "archivos_identicos_a_v2_sha256": {
+    "src/domain/calculations.ts": "dc8ff275634ddbd14da28a70a56bf6667278e8a4201c06f30af128b9cdca3191",
+    "src/domain/categories.ts": "ac045c1d86bf2ced1a65bb64c393a03fb1d86683ba0e59b9fb3a5ea22b7ef582",
+    "src/domain/dates.ts": "d57eacd444a025dec1be24d5bb822b856b89232889d60d54d63304480087070f",
+    "src/domain/examples.ts": "2aad2ac4ea669c715da45c3bb286174621f7f308477d508b3417c5d8dcfc2af5",
+    "src/domain/filters.ts": "060fe661ab5d2c25e9526cddff69c103c47c20d8ad7245cce20ccff8239fd11e",
+    "src/domain/money.ts": "8d34461e4a243881b8c5f80ca9ab88ef9365f562c00bc112352c6dbf00f7cf5d",
+    "src/schemas/transaction.schema.ts": "6ab8ec93174cc756f78377473a975b807d63257cfabec1607f8c14c96d1deea0",
+    "src/styles/fonts/OFL-Inter.txt": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+    "src/styles/fonts/inter-latin.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+    "src/state.ts": "cd75202538da977613423bfb7b7e561cf93b32d6a1745d61535832c172ff9fa4",
+    "src/reporting.ts": "e54558511e417cad405e741d1dbc81530404644e16c31c80fd6e2323683eb9ad",
+    "src/components/Charts.tsx": "816cc1ffdc6f36ccbfff5e43bca993f7919f5438ba5889cda31283fb03921101",
+    "src/components/Summary.tsx": "2bb0fa6e58b0339677eca35a1ee6d961393d71d40b46219a88b8906168c09a28",
+    "src/components/PeriodSelect.tsx": "ce685ebfd837d333e050eab15c31ae07d1a3d1922edf7cf7b6ec134b2a26e199",
+    "src/components/Icon.tsx": "4caa8e71ed36744784c6611172c7c037716f292d3bd183f78917b51853feeb21",
+    "public/favicon.svg": "96860b60c4f1dc9c0ec0da3289fa2093a1b28eb20cd3b73e19ccc208bd722a9e"
+  },
+  "storage_manager_unica_diferencia": "kaudal_v2_data → kaudal_v3_data",
+  "proyectos_previos": {
+    "Core-A-Vertice": {
+      "head": "c739e5e67a1be376c8cbe271cf0621d12b173055",
+      "status": "## main...origin/main",
+      "refs": "c93db4fd5e3595067a04fb8a3f7db2d9ab0cdec85669a3eea4e97c61b5b65553",
+      "archivos": 129,
+      "sha256": "6a5175299903658073ccc289ba568f4599c0bad66a9ab7cad1aa213dda839380"
+    },
+    "sazon-de-lima": {
+      "head": "5c6937722c3b57b8bc7dccf5ae6b1601a0d21ee6",
+      "status": "## main...origin/main",
+      "refs": "16787b16fcede334562f6857036413b3c37ac46c3107f9ee6b3db28d6c3e8749",
+      "archivos": 44,
+      "sha256": "317bf2a6cf2a0c00e6a46f09417496d9d25dcd2090607116efefa9e5f03eae02"
+    },
+    "DCR-Web-Studio": {
+      "head": "9ce4df6eb63ebbe6e8ecc74a88aa7151c2dfa304",
+      "status": "## main",
+      "refs": "d5d1c0a08f8b57f91e09c6b69aa92baa3df1079de21d591c50f6a40cd0b01fd1",
+      "archivos": 31,
+      "sha256": "850a6f1ff81f84999153dae72ab6a8ee2739c376515804e073f50a9c8a3a2f9c"
+    }
+  }
+}

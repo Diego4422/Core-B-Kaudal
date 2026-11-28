@@ -1,0 +1,2 @@
+npm notice run kaudal-advanced@3.0.0 lint
+npm notice run eslint . --max-warnings 0

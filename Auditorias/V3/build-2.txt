@@ -1,0 +1,16 @@
+npm notice run kaudal-advanced@3.0.0 build
+npm notice run vite build
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 249 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                           0.90 kB │ gzip:   0.47 kB
+dist/assets/inter-latin-Dx4kXJAl.woff2   48.25 kB
+dist/assets/index-DQvUIH0E.css           18.78 kB │ gzip:   4.64 kB
+dist/assets/EntryDialog-CF2mSc80.js      42.82 kB │ gzip:  15.03 kB
+dist/assets/Dialog-BPGM0zlD.js          133.77 kB │ gzip:  40.40 kB
+dist/assets/index-B1vEM30a.js           256.83 kB │ gzip:  80.72 kB
+dist/assets/worker-UEOLK4ep.js          405.28 kB │ gzip: 156.25 kB
+
+✓ built in 251ms

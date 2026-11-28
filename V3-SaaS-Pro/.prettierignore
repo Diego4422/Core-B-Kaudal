@@ -1,0 +1,8 @@
+dist/
+coverage/
+package-lock.json
+public/favicon.svg
+src/styles/fonts/
+src/domain/
+src/schemas/
+public/mockServiceWorker.js
