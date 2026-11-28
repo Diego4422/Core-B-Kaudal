@@ -25,6 +25,6 @@ npm run preview
 
 ## Probar la simulación
 
-Abre **Simulación de demostración** en la barra lateral o al pie de la vista móvil. Selecciona latencia, error HTTP 500 o fallo de red. Un alta o borrado muestra el cambio provisional y su rollback si falla. Vuelve a la respuesta normal para reintentar una consulta o volver a enviar el borrador. La simulación inicia desactivada y sus errores no quedan persistidos.
+Abre **Simulación de demostración** en la barra lateral o al pie de la vista móvil. Selecciona latencia, error HTTP 500 o fallo de red. Un alta o borrado muestra el cambio provisional y su rollback si falla. Vuelve a la respuesta normal para reintentar una consulta o volver a enviar el borrador. La simulación inicia desactivada y sus errores no quedan persistidos. Si una escritura tiene un resultado incierto, usa **Revisar historial** para consultar y comprobar los movimientos antes de volver al borrador. **Consultar historial** lee la sesión actual. Recarga la página para ver los cambios de otras pestañas.
 
-[Arquitectura](../Documentacion/arquitectura-v3.md) · [Auditoría y capturas](../Auditorias/V3/README.md) · [Licencia Inter](src/styles/fonts/OFL-Inter.txt) · [Licencia MSW](public/LICENSE-MSW.md)
+[Arquitectura](../Documentacion/arquitectura-v3.md) · [Cierre 022-C y capturas](../Auditorias/V3/Cierre-022-C/README.md) · [Auditoría base](../Auditorias/V3/README.md) · [Licencia Inter](src/styles/fonts/OFL-Inter.txt) · [Licencia MSW](public/LICENSE-MSW.md)

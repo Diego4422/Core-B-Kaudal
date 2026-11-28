@@ -1168,3 +1168,7 @@ dialog::backdrop {
     align-items: start;
   }
 }
+
+.consultation-scope {
+  margin-block-end: 0.7rem;
+}

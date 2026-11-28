@@ -131,6 +131,96 @@ describe('Estados de consulta y formulario mediante MSW', () => {
     expect(invalidated).toHaveBeenCalledWith({ queryKey: historyKey, refetchType: 'none' });
   });
 
+  it('actualiza los KPIs y el gráfico tras un 201 incompatible sin invitar a repetir el alta', async () => {
+    const { runtime, repo, user, store } = mount(historyJson([record(1, { amountCents: 10000 })]));
+    const balance = await screen.findByTestId('balance');
+    server.use(
+      http.post(url, async ({ request }) => {
+        expect((await createDispatcher(repo)(request)).ok).toBe(true);
+        return Response.json({ ok: true, data: false }, { status: 201 });
+      }),
+    );
+    const dialog = await fill(user);
+    await user.click(dialog.getByRole('button', { name: 'Guardar movimiento' }));
+    expect(await screen.findByText('Historial verificado. Movimiento guardado.')).toBeVisible();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(balance).toHaveTextContent('$110.00');
+    expect(document.querySelector('.flow-income title')?.textContent).toContain('$110.00');
+    expect(runtime.client.getQueryData<History>(historyKey)).toEqual(repo.read());
+    expect(store.writes()).toBe(1);
+  });
+
+  it('preserva el borrador y exige consultar y revisar el historial antes de reenviar', async () => {
+    const { runtime, repo, user, store } = mount(historyJson([record(1, { amountCents: 10000 })]));
+    const balance = await screen.findByTestId('balance');
+    let posts = 0;
+    const dispatch = createDispatcher(repo);
+    server.use(
+      http.post(url, async ({ request }) => {
+        posts++;
+        await dispatch(request);
+        return Response.error();
+      }),
+      http.get(url, () => new Response(null, { status: 500 })),
+    );
+    const dialog = await fill(user);
+    const submit = dialog.getByRole('button', { name: 'Guardar movimiento' });
+    await user.click(submit);
+    expect(await dialog.findByRole('alert')).toHaveTextContent('sin confirmar');
+    expect(balance).toHaveTextContent('$100.00');
+    expect(submit).toBeDisabled();
+    expect(dialog.getByLabelText('Descripción')).toHaveValue('Borrador de demostración');
+    await user.click(submit);
+    expect(posts).toBe(1);
+
+    await user.click(dialog.getByRole('button', { name: 'Revisar historial' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Volver al borrador' })).toBeDisabled();
+    const recover = screen.getByRole('button', { name: 'Consultar historial para recuperar' });
+    await user.click(recover);
+    expect(
+      screen.queryByRole('button', { name: 'Ya revisé el historial' }),
+    ).not.toBeInTheDocument();
+    await waitFor(() => expect(recover).toBeEnabled());
+    server.use(http.get(url, ({ request }) => dispatch(request)));
+    await user.click(recover);
+    expect(await screen.findByText('Borrador de demostración')).toBeVisible();
+    expect(runtime.client.getQueryData<History>(historyKey)).toEqual(repo.read());
+    expect(screen.getByRole('button', { name: 'Volver al borrador' })).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: 'Ya revisé el historial' }));
+    await user.click(screen.getByRole('button', { name: 'Volver al borrador' }));
+    expect(screen.getByRole('dialog')).toBeVisible();
+    expect(screen.getByLabelText('Descripción')).toHaveValue('Borrador de demostración');
+    await user.click(screen.getByRole('button', { name: 'Cancelar' }));
+    await user.click(screen.getByRole('button', { name: 'Resumen' }));
+    expect(screen.getByTestId('balance')).toHaveTextContent('$110.00');
+    expect(document.querySelector('.flow-income title')?.textContent).toContain('$110.00');
+    expect(posts).toBe(1);
+    expect(store.writes()).toBe(1);
+  });
+
+  it('explica que la consulta manual lee esta sesión y mantiene la protección entre pestañas', async () => {
+    const { runtime, user, store } = mount(historyJson([record()]));
+    const balance = await screen.findByTestId('balance');
+    const query = screen.getByRole('button', { name: 'Consultar historial' });
+    expect(query).toHaveAccessibleDescription(
+      'Consulta los datos de esta sesión. Recarga la página para ver cambios de otras pestañas.',
+    );
+    store.access().setItem('kaudal_v3_data', historyJson([record(), record(3)]));
+    await user.click(query);
+    await waitFor(() => expect(query).toBeEnabled());
+    expect(balance).toHaveTextContent('$120.50');
+    await expect(
+      runtime.api.create({
+        amount: '10',
+        category: 'sales',
+        date: '2026-11-27',
+        description: 'Cambio en conflicto',
+        type: 'income',
+      }),
+    ).rejects.toMatchObject({ code: 'conflict' });
+  });
+
   it('revierte un borrado fallido y conserva la categoría y el gasto exactos', async () => {
     const expense = record(1, { type: 'expense', category: 'software', amountCents: 4550 });
     const { runtime, user, store } = mount(historyJson([expense]));

@@ -1,0 +1,14 @@
+npm notice run kaudal-advanced@3.0.0 test
+npm notice run vitest run test/concurrency.test.tsx test/async-ui.test.tsx test/transport.test.ts test/api.test.ts
+
+ RUN  v5.1.2 /home/diego/Documents/Codex/2026-11-17/contexto-inicial-proyecto-core-a-v1/outputs/Core-B-Kaudal/V3-SaaS-Pro
+
+
+ Test Files  4 passed (4)
+      Tests  36 passed (36)
+   Start at  03:38:54
+   Duration  7.62s (tests 70%, environment 18%, import 11%, transform 1%)
+
+    Isolate  4 workers spawned · ~421ms startup each (spawn + environment, per file)
+             at least ~1.26s faster with isolate: false — reuses workers across files instead of one per file
+

@@ -1,0 +1,14 @@
+npm notice run kaudal-advanced@3.0.0 test
+npm notice run vitest run
+
+ RUN  v5.1.2 /home/diego/Documents/Codex/2026-11-17/contexto-inicial-proyecto-core-a-v1/outputs/Core-B-Kaudal/V3-SaaS-Pro
+
+
+ Test Files  10 passed (10)
+      Tests  121 passed (121)
+   Start at  22:38:37
+   Duration  11.65s (tests 68%, environment 16%, import 14%, transform 1%)
+
+    Isolate  10 workers spawned · ~268ms startup each (spawn + environment, per file)
+             at least ~2.41s faster with isolate: false — reuses workers across files instead of one per file
+

@@ -9,6 +9,7 @@ import { SimulationPanel } from './components/Simulation';
 import { Skeleton } from './components/Skeleton';
 import { mutationMessage, useHistory } from './hooks/useHistory';
 import { conflictMessage } from './storage/StorageManager';
+import type { WriteResult } from './hooks/useHistory';
 import type { History, ResetTicket } from './api/contracts';
 import type { Runtime } from './runtime';
 import type { Transaction } from './schemas/transaction.schema';
@@ -45,6 +46,7 @@ export function App({ runtime }: { runtime: Runtime }) {
   );
   const model = useHistory(runtime);
   const [pending, setPending] = useState<Pending | null>(null);
+  const [reviewing, setReviewing] = useState(false);
   const [openingEntry, setOpeningEntry] = useState(false);
   const entryLock = useRef(false);
   const [preparing, setPreparing] = useState(false);
@@ -58,48 +60,75 @@ export function App({ runtime }: { runtime: Runtime }) {
   const queryError = model.query.error;
   const persistence = history?.persistence ?? 'saved';
   const writing = model.pending || preparing;
+  const lockedWrites = model.writeBlocked;
+  const needsReview = model.verification !== 'ready';
   const busy = writing || openingEntry;
   const transportStatus = model.pending
     ? history?.provisional
       ? 'Operación pendiente · Vista provisional'
       : 'Operación pendiente'
-    : openingEntry
-      ? 'Abriendo formulario'
-      : preparing
-        ? 'Comprobando historial'
-        : model.query.isFetching
-          ? history
-            ? 'Actualizando historial'
-            : 'Consultando historial'
-          : queryError
-            ? 'Consulta interrumpida'
-            : runtime.transport === 'memory'
-              ? 'Transporte en memoria'
-              : simulated
-                ? 'Simulación activa'
-                : 'API local de demostración';
+    : !model.available
+      ? 'Transporte local interrumpido'
+      : model.verification === 'uncertain'
+        ? 'Historial sin confirmar'
+        : model.verification === 'review'
+          ? 'Historial verificado · Revisión pendiente'
+          : openingEntry
+            ? 'Abriendo formulario'
+            : preparing
+              ? 'Comprobando historial'
+              : model.query.isFetching
+                ? history
+                  ? 'Actualizando historial'
+                  : 'Consultando historial'
+                : queryError
+                  ? 'Consulta interrumpida'
+                  : runtime.transport === 'memory'
+                    ? 'Transporte en memoria'
+                    : simulated
+                      ? 'Simulación activa'
+                      : 'API local de demostración';
 
   useEffect(() => {
     if (previousView.current !== view) heading.current?.focus();
     previousView.current = view;
   }, [view]);
 
+  useEffect(() => {
+    if (reviewing) heading.current?.focus();
+  }, [reviewing]);
+
+  function review() {
+    if (pending?.kind === 'entry') setReviewing(true);
+    else setPending(null);
+    setView('movements');
+  }
+
   function close() {
+    if (needsReview) review();
+    else {
+      setReviewing(false);
+      setPending(null);
+    }
+  }
+
+  function complete(label: string, result: WriteResult) {
+    setError('');
+    const persisted =
+      result.persistence === 'saved'
+        ? `${label}.`
+        : `${label} solo en memoria. No se guardó el cambio en este dispositivo.`;
+    setFeedback(result.reconciled ? `Historial verificado. ${persisted}` : persisted);
+    setReviewing(false);
     setPending(null);
   }
 
-  function complete(label: string, result: History) {
-    setError('');
-    setFeedback(
-      result.persistence === 'saved'
-        ? `${label}.`
-        : `${label} solo en memoria. No se guardó el cambio en este dispositivo.`,
-    );
-    close();
-  }
-
   async function openEntry(trigger: HTMLElement) {
-    if (entryLock.current) return;
+    if (entryLock.current || lockedWrites) return;
+    if (reviewing && pending?.kind === 'entry') {
+      setReviewing(false);
+      return;
+    }
     entryLock.current = true;
     setOpeningEntry(true);
     setFeedback('');
@@ -116,7 +145,7 @@ export function App({ runtime }: { runtime: Runtime }) {
   }
 
   async function prepare(trigger: HTMLElement, reset: 'examples' | 'empty') {
-    if (prepareLock.current) return;
+    if (prepareLock.current || lockedWrites) return;
     prepareLock.current = true;
     setFeedback('');
     setError('');
@@ -154,7 +183,7 @@ export function App({ runtime }: { runtime: Runtime }) {
       <button
         className="button secondary"
         type="button"
-        disabled={!history || busy}
+        disabled={!history || busy || lockedWrites}
         onClick={(event) => void prepare(event.currentTarget, 'examples')}
       >
         <Icon name="restore" />
@@ -217,14 +246,17 @@ export function App({ runtime }: { runtime: Runtime }) {
             <button
               className="button primary new-entry"
               type="button"
-              disabled={!history || writing}
+              disabled={!history || writing || lockedWrites}
               aria-disabled={openingEntry || undefined}
+              aria-label={reviewing && pending?.kind === 'entry' ? 'Volver al borrador' : undefined}
               onClick={(event) => void openEntry(event.currentTarget)}
             >
               <Icon name="plus" />
-              <span className="new-long">Nuevo movimiento</span>
+              <span className="new-long">
+                {reviewing && pending?.kind === 'entry' ? 'Volver al borrador' : 'Nuevo movimiento'}
+              </span>
               <span className="new-short" aria-hidden="true">
-                Nuevo
+                {reviewing && pending?.kind === 'entry' ? 'Borrador' : 'Nuevo'}
               </span>
             </button>
           </header>
@@ -234,17 +266,84 @@ export function App({ runtime }: { runtime: Runtime }) {
                 <span aria-hidden="true" />
                 {transportStatus}
               </p>
-              {history && !queryError && (
+              {history && !queryError && !needsReview && model.available && (
                 <button
                   type="button"
                   className="text-button"
                   disabled={busy || model.query.isFetching}
                   onClick={model.refresh}
+                  aria-describedby="consultation-scope"
                 >
-                  Actualizar historial
+                  Consultar historial
                 </button>
               )}
             </div>
+            {!needsReview && model.available && history && !queryError && (
+              <p className="metric-note consultation-scope" id="consultation-scope">
+                Consulta los datos de esta sesión. Recarga la página para ver cambios de otras
+                pestañas.
+              </p>
+            )}
+            {!model.available && (
+              <section className="panel query-error" aria-label="Transporte local interrumpido">
+                <p role="alert">
+                  Se perdió el control del Service Worker. La vista puede estar desactualizada y las
+                  escrituras están bloqueadas. Recarga Kaudal y revisa el historial antes de
+                  escribir. La recarga descarta el borrador de esta sesión.
+                </p>
+                <button
+                  className="button secondary"
+                  type="button"
+                  onClick={() => location.reload()}
+                >
+                  Recargar Kaudal
+                </button>
+              </section>
+            )}
+            {needsReview && (
+              <section className="panel query-error" aria-label="Verificación del historial">
+                <p role="alert">
+                  {model.verification === 'uncertain'
+                    ? 'Resultado sin confirmar. Se muestra la última vista conocida. Las escrituras están bloqueadas.'
+                    : 'Historial verificado. Revisa los movimientos antes de volver a escribir.'}
+                </p>
+                {model.verification === 'review' && reviewing && pending?.kind === 'entry' && (
+                  <>
+                    <p>Si el movimiento aparece en el historial, descarta el borrador.</p>
+                    <button
+                      className="button secondary"
+                      type="button"
+                      onClick={() => {
+                        setReviewing(false);
+                        setPending(null);
+                      }}
+                    >
+                      Descartar borrador
+                    </button>
+                  </>
+                )}
+                {model.available && model.verification === 'uncertain' && (
+                  <button
+                    className="button secondary"
+                    type="button"
+                    disabled={busy || model.query.isFetching}
+                    onClick={model.refresh}
+                  >
+                    Consultar historial para recuperar
+                  </button>
+                )}
+                {model.verification === 'review' && model.available && (
+                  <button
+                    className="button secondary"
+                    type="button"
+                    disabled={busy}
+                    onClick={() => (view === 'movements' ? model.acknowledge() : review())}
+                  >
+                    {view === 'movements' ? 'Ya revisé el historial' : 'Revisar historial'}
+                  </button>
+                )}
+              </section>
+            )}
             {runtime.transport === 'memory' && (
               <p className="transport-note" role="status">
                 El navegador no pudo iniciar el Service Worker. La API simulada funciona en memoria
@@ -264,7 +363,7 @@ export function App({ runtime }: { runtime: Runtime }) {
                       <button
                         className="button secondary"
                         type="button"
-                        disabled={busy}
+                        disabled={busy || lockedWrites}
                         onClick={(event) => void prepare(event.currentTarget, 'examples')}
                       >
                         Restablecer con datos de ejemplo
@@ -272,7 +371,7 @@ export function App({ runtime }: { runtime: Runtime }) {
                       <button
                         className="button secondary"
                         type="button"
-                        disabled={busy}
+                        disabled={busy || lockedWrites}
                         onClick={(event) => void prepare(event.currentTarget, 'empty')}
                       >
                         Iniciar historial vacío
@@ -287,7 +386,7 @@ export function App({ runtime }: { runtime: Runtime }) {
                 {error}
               </p>
             )}
-            {queryError && (
+            {queryError && model.available && !needsReview && (
               <section className="panel query-error" aria-label="Error al consultar">
                 <p role="alert">{mutationMessage(queryError)}</p>
                 <button
@@ -318,6 +417,7 @@ export function App({ runtime }: { runtime: Runtime }) {
                   transactions={history.transactions}
                   now={clock()}
                   preferences={preferences}
+                  removeDisabled={busy || lockedWrites}
                   onRemove={(entry, trigger) => {
                     setFeedback('');
                     setPending({ kind: 'delete', trigger, entry });
@@ -337,6 +437,9 @@ export function App({ runtime }: { runtime: Runtime }) {
           trigger={pending.trigger}
           close={close}
           now={clock}
+          active={!reviewing}
+          writeBlocked={lockedWrites}
+          onReview={needsReview ? review : undefined}
           add={(input) => model.execute({ kind: 'create', input })}
           onSuccess={(result) =>
             complete(
@@ -350,6 +453,8 @@ export function App({ runtime }: { runtime: Runtime }) {
         <ConfirmDialog
           trigger={pending.trigger}
           close={close}
+          writeBlocked={lockedWrites}
+          onReview={needsReview ? review : undefined}
           title="¿Eliminar movimiento?"
           description={`Se quitará «${pending.entry.description}» del historial.`}
           label="Eliminar movimiento"
@@ -360,6 +465,8 @@ export function App({ runtime }: { runtime: Runtime }) {
         <ConfirmDialog
           trigger={pending.trigger}
           close={close}
+          writeBlocked={lockedWrites}
+          onReview={needsReview ? review : undefined}
           apply={apply}
           title={
             pending.reset === 'empty' ? 'Iniciar historial vacío' : 'Restaurar datos de ejemplo'

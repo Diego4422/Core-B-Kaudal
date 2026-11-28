@@ -1,0 +1,102 @@
+{
+  "chromium": "157.0.8103.78",
+  "responsive": [
+    {
+      "client": 320,
+      "document": 320,
+      "font": "16px",
+      "outside": [],
+      "width": 320,
+      "zoom": 100
+    },
+    {
+      "client": 375,
+      "document": 375,
+      "font": "16px",
+      "outside": [],
+      "width": 375,
+      "zoom": 100
+    },
+    {
+      "client": 390,
+      "document": 390,
+      "font": "16px",
+      "outside": [],
+      "width": 390,
+      "zoom": 100
+    },
+    {
+      "client": 430,
+      "document": 430,
+      "font": "16px",
+      "outside": [],
+      "width": 430,
+      "zoom": 100
+    },
+    {
+      "client": 768,
+      "document": 768,
+      "font": "16px",
+      "outside": [],
+      "width": 768,
+      "zoom": 100
+    },
+    {
+      "client": 1024,
+      "document": 1024,
+      "font": "16px",
+      "outside": [],
+      "width": 1024,
+      "zoom": 100
+    },
+    {
+      "client": 1280,
+      "document": 1280,
+      "font": "16px",
+      "outside": [],
+      "width": 1280,
+      "zoom": 100
+    },
+    {
+      "client": 1440,
+      "document": 1440,
+      "font": "16px",
+      "outside": [],
+      "width": 1440,
+      "zoom": 100
+    }
+  ],
+  "texto_200": {
+    "client": 320,
+    "document": 320,
+    "font": "32px",
+    "outside": [],
+    "width": 320,
+    "zoom": 200
+  },
+  "foco_teclado_y_movimiento_reducido": true,
+  "201_incompatible": {
+    "balance": "$4,832.84",
+    "post_confirmado": true
+  },
+  "respuesta_perdida_y_recuperacion": {
+    "posts": 2,
+    "balance": "$4,845.18",
+    "sin_reenvio": true
+  },
+  "html_inesperado_recuperado": true,
+  "fallo_simulado_antes_de_escribir": true,
+  "perdida_control_en_escritura": {
+    "inyeccion": "Se retira el controlador visible y se emite controllerchange con el worker real activo.",
+    "repositorio_persistido": true,
+    "sin_cambio_a_memoria": true,
+    "recarga_recupera": true
+  },
+  "consola_deliberada": [
+    "http://127.0.0.1:8772/api/transactions - Failed to load resource: the server responded with a status of 503 ()"
+  ],
+  "fallback_inicio_fallido": {
+    "inicio_demorado_y_rechazado": true,
+    "original_intacto": true
+  }
+}

@@ -25,8 +25,10 @@ export function Empty({ title, text }: { title: string; text: string }) {
 export function TransactionTable({
   transactions,
   onRemove,
+  removeDisabled = false,
 }: {
   transactions: readonly Transaction[];
+  removeDisabled?: boolean;
   onRemove?: (entry: Transaction, trigger: HTMLButtonElement) => void;
 }) {
   return (
@@ -69,7 +71,7 @@ export function TransactionTable({
                 <button
                   className="icon-button"
                   type="button"
-                  disabled={entry.id.startsWith('pending:')}
+                  disabled={removeDisabled || entry.id.startsWith('pending:')}
                   aria-label={`Eliminar movimiento: ${entry.description}`}
                   onClick={(event) => onRemove(entry, event.currentTarget)}
                 >
@@ -89,8 +91,10 @@ export function Movements({
   now,
   preferences,
   onRemove,
+  removeDisabled = false,
 }: {
   transactions: readonly Transaction[];
+  removeDisabled?: boolean;
   now: Date;
   preferences: PreferencesStore;
   onRemove: (entry: Transaction, trigger: HTMLButtonElement) => void;
@@ -186,7 +190,11 @@ export function Movements({
         )}
       </div>
       {shown.length > 0 ? (
-        <TransactionTable transactions={shown} onRemove={onRemove} />
+        <TransactionTable
+          transactions={shown}
+          onRemove={onRemove}
+          removeDisabled={removeDisabled}
+        />
       ) : (
         <Empty
           title={active ? 'Sin coincidencias' : 'Todavía no hay movimientos'}

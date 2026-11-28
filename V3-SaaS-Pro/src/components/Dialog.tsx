@@ -5,6 +5,7 @@ import { Icon } from './Icon';
 export interface OpenDialog {
   trigger: HTMLElement;
   close: () => void;
+  active?: boolean;
 }
 interface DialogProps extends OpenDialog {
   title: string;
@@ -15,6 +16,7 @@ interface DialogProps extends OpenDialog {
 }
 
 export function Dialog({
+  active = true,
   title,
   description,
   close,
@@ -28,7 +30,7 @@ export function Dialog({
   const descriptionId = useId();
   useEffect(() => {
     const current = modal.current;
-    if (!current) return;
+    if (!current || !active) return;
     current.showModal();
     initialFocus.current?.focus();
     return () => {
@@ -36,7 +38,7 @@ export function Dialog({
       if (trigger.isConnected) trigger.focus();
       else document.getElementById('page-title')?.focus();
     };
-  }, [initialFocus, trigger]);
+  }, [active, initialFocus, trigger]);
 
   return (
     <dialog

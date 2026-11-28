@@ -1,0 +1,11 @@
+npm notice run kaudal-advanced@3.0.0 test
+npm notice run vitest run test/concurrency.test.tsx
+
+ RUN  v5.1.2 /home/diego/Documents/Codex/2026-11-17/contexto-inicial-proyecto-core-a-v1/outputs/Core-B-Kaudal/V3-SaaS-Pro
+
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  04:38:51
+   Duration  1.82s (tests 60%, environment 25%, import 13%, transform 2%)
+

@@ -11,7 +11,7 @@ Kaudal es una demostración frontend de portafolio. Los movimientos de ejemplo y
 | 23 | React Hook Form y Zod | Borrador, validación, errores de formulario y estado de envío. El comando HTTP vuelve a validarse en la capa de operaciones. |
 | 24 | MSW, React Testing Library y Vitest | Manejadores compartidos, integración sin servidor externo y evidencia de React Profiler en Chromium. |
 
-React conserva el estado efímero de los diálogos y avisos. Los KPIs y los gráficos se derivan del historial en Query. Zustand no contiene transacciones y no guarda los textos de búsqueda ni los modos de error. El repositorio simulado usa el núcleo aprobado y persiste mediante `kaudal_v3_data`. Las claves de Kaudal V1 y V2 quedan fuera de las rutas de la aplicación.
+React conserva el estado efímero de los diálogos y avisos. Los KPIs y los gráficos se derivan del historial en Query. Zustand mantiene temporalmente la búsqueda, los filtros y la configuración del simulador. Solo persiste la vista y los periodos en localStorage. Los movimientos y el estado de verificación pertenecen a TanStack Query. El repositorio simulado usa el núcleo aprobado y persiste mediante `kaudal_v3_data`. Las claves de Kaudal V1 y V2 quedan fuera de las rutas de la aplicación.
 
 ## Contrato HTTP
 
@@ -25,21 +25,27 @@ Cada operación usa un cliente del mismo origen. Las respuestas exitosas se vali
 | `GET /api/transactions/reset-plan` | Comprueba el original y emite una confirmación vinculada a la revisión observada |
 | `POST /api/transactions/reset` | Aplica una confirmación válida para iniciar vacío o cargar ejemplos |
 
-Las solicitudes incompatibles reciben 400, los errores de dominio 422 y los conflictos o confirmaciones caducadas 409. Los fallos locales que impiden un reemplazo confirmado pueden recibir 503. El cliente separa éxito, HTTP no exitoso, respuesta incompatible, error de red y cancelación. El error HTTP 500 y el fallo de red de la simulación ocurren antes de tocar el repositorio.
+Las solicitudes incompatibles reciben 400, los errores de dominio 422 y los conflictos o confirmaciones caducadas 409. Los fallos locales que impiden un reemplazo confirmado pueden recibir 503. El cliente separa éxito, HTTP no exitoso, respuesta incompatible, error de red y cancelación. El despachador incluye `writeRejected: true` en los rechazos conocidos emitidos antes de aplicar una escritura. El simulador de fallo de red comunica esa garantía mediante un error de demostración estructurado, que el cliente distingue de una pérdida real de la respuesta.
 
 ## Ciclo de escritura y rollback
 
-Una cola FIFO de la sesión serializa preparación de reemplazos y todas las mutaciones, incluido lo que sucede antes y después de cada petición. En su turno, la mutación cancela lecturas activas, toma una instantánea y, cuando procede, aplica un alta con ID provisional o un borrado reversible. Si la petición falla, restaura solo la instantánea de ese turno. La siguiente operación parte de la caché restaurada o confirmada. Los reemplazos esperan confirmación de la API antes de cambiar la caché.
+Una cola FIFO serializa la preparación de reemplazos y el ciclo completo de cada escritura. En su turno, cada mutación cancela lecturas activas, toma una instantánea y, cuando procede, aplica un alta provisional o un borrado reversible. Tras una respuesta válida, instala el historial confirmado en caché. Si el contrato garantiza un rechazo previo, restaura la instantánea de ese turno.
 
-Tras un éxito se instala el historial validado de la respuesta y se invalida la clave sin forzar un GET que compita con la cola. Las lecturas automáticas por foco y reconexión están desactivadas. El control de actualización manual queda bloqueado durante escrituras. El formulario bloquea un doble envío y conserva su borrador si falla la operación. Las escrituras no se reintentan automáticamente.
+Una respuesta perdida o incompatible activa un GET validado dentro del mismo turno y contra el mismo repositorio. La consulta de reconciliación omite las fallas deliberadas del panel de simulación. Si obtiene un historial válido, retira los IDs provisionales y actualiza los KPIs y gráficos. Un alta se confirma por el nuevo UUID y la coincidencia de sus datos, un borrado por la desaparición del ID y un vaciado por la transición a un historial vacío. Cuando el historial es válido y el resultado concreto sigue siendo ambiguo, la interfaz exige revisar los movimientos antes de actuar otra vez.
+
+Si el GET falla, la última vista conocida queda marcada como no confirmada, se invalida la consulta y se bloquean altas, borrados y restablecimientos, incluidas las escrituras ya en cola. El usuario puede consultar de nuevo y confirmar la revisión en Movimientos. El formulario mantiene el borrador durante la revisión. La invalidación usa `refetchType: 'none'`, las lecturas por foco y reconexión están desactivadas y las escrituras jamás se reintentan automáticamente.
 
 ## Transporte, persistencia y recuperación
 
-El navegador inicia `setupWorker` y espera su activación. Luego inicia el GET del historial en la caché de Query y monta React, que se suscribe a la misma consulta. En las pruebas se usa `setupServer` con los mismos manejadores y cliente. El archivo de worker es el distribuido por MSW. Vite separa sus dependencias del código de la interfaz y sirve el formulario de alta al abrirlo, para que React Hook Form quede fuera de la descarga de arranque. Si el navegador bloquea Service Workers, el mismo contrato llama al mismo despachador con un repositorio temporal. La interfaz señala ese modo y ofrece restaurar ejemplos en memoria. El fallback no consulta ni sustituye la copia persistida.
+Kaudal inicia MSW antes de montar la aplicación. La consulta inicial solo comienza después de que `setupWorker` termine y la página disponga del controlador activo correspondiente al registro y al script local esperados. El resumen usa el esqueleto de carga mientras se resuelve la consulta. La espera de inicio y asignación está acotada. Las pruebas de HTTP usan `setupServer` con los mismos manejadores y cliente.
+
+Ante un fallo de arranque, el despachador existente opera con almacenamiento temporal. Este modo protege el historial original y avisa que los cambios de la sesión se mantienen en memoria. Una pérdida del controlador durante una sesión bloquea nuevos envíos y requiere recargar. Durante una escritura se trata como resultado incierto y se conserva el repositorio original para la reconciliación. El cliente clasifica las páginas HTML inesperadas como fallos del transporte y la interfaz ofrece una nueva consulta cuando el controlador sigue disponible.
+
+**Consultar historial** lee el estado de la API simulada de la sesión. Los cambios de otras pestañas se ven al recargar. Las escrituras conservan la comprobación de conflictos del almacenamiento. La comprobación entre pestañas es optimista y no atómica.
 
 El repositorio conserva las protecciones de lectura inicial, formato incompatible, cuota, límites, identificadores, fecha local y conflictos. Cada plan de reemplazo se vincula también a una revisión de la sesión. R-01 permite confirmar un reemplazo temporal y bloquea escrituras futuras de esa sesión hasta una recarga o un reemplazo persistente expresamente confirmado.
 
-La comprobación entre pestañas sigue siendo optimista y no atómica. Los borradores de formulario y la simulación se mantienen en la página y se pierden al recargar. Un bloqueo del worker deja la sesión temporal. Los perfiles de rendimiento son de laboratorio local.
+Las altas requieren `crypto.randomUUID()` en un contexto seguro, como localhost o HTTPS. Los borradores y la simulación se pierden al recargar. Los perfiles de rendimiento son de laboratorio local.
 
 ## Gráficos
 

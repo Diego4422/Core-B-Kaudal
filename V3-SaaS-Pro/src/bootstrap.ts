@@ -12,8 +12,14 @@ export async function bootstrap(origin: string) {
 
   if (window.isSecureContext && 'serviceWorker' in navigator) {
     try {
-      await startWorker(origin, createRepository());
-      return createRuntime(createApiClient(origin, settings), preferences);
+      const connection = await startWorker(origin, createRepository());
+      return createRuntime(
+        createApiClient(origin, settings, connection.send),
+        preferences,
+        'worker',
+        undefined,
+        connection,
+      );
     } catch {
       // Disponibilidad del transporte: el repositorio temporal jamás consulta la clave guardada.
     }

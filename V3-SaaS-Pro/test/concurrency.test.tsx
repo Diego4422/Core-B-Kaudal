@@ -76,7 +76,8 @@ describe('Serialización global y convergencia', () => {
   });
 
   it('revierte la fallida antes de ejecutar el alta exitosa en espera', async () => {
-    const { execute, cached, repo, store } = await mount();
+    const original = record(1, { createdAt: new Date(now.getTime() - 60_000).toISOString() });
+    const { execute, cached, repo, store } = await mount([original]);
     const gate = deferred();
     let writes = 0;
     server.use(
@@ -85,7 +86,11 @@ describe('Serialización global y convergencia', () => {
         if (writes === 1) {
           await gate.promise;
           return Response.json(
-            { ok: false, error: { code: 'failure', message: 'Error de prueba.' } },
+            {
+              ok: false,
+              writeRejected: true,
+              error: { code: 'failure', message: 'Error de prueba.' },
+            },
             { status: 500 },
           );
         }
@@ -107,6 +112,135 @@ describe('Serialización global y convergencia', () => {
     expect(cached()?.transactions.map(({ amountCents }) => amountCents)).toEqual([2000, 12050]);
     expect(cached()).toEqual(repo.read());
     expect(store.writes()).toBe(1);
+  });
+
+  it.each(['201 incompatible', 'red perdida'] as const)(
+    'confirma el alta guardada tras %s y bloquea la cola durante el GET',
+    async (scenario) => {
+      const { execute, cached, repo, store } = await mount();
+      const dispatch = createDispatcher(repo);
+      const checking = deferred();
+      const release = deferred();
+      const requests: string[] = [];
+      server.use(
+        http.post(url, async ({ request }) => {
+          requests.push('alta');
+          expect((await dispatch(request)).status).toBe(201);
+          return scenario === 'red perdida'
+            ? Response.error()
+            : Response.json({ ok: true, data: [] }, { status: 201 });
+        }),
+        http.get(url, async ({ request }) => {
+          requests.push('verificación');
+          checking.resolve();
+          await release.promise;
+          return dispatch(request);
+        }),
+        http.delete(`${url}/:id`, ({ request }) => {
+          requests.push('borrado');
+          return dispatch(request);
+        }),
+      );
+      const creating = execute({ kind: 'create', input: formInput() });
+      await checking.promise;
+      const deleting = execute({ kind: 'delete', id: record().id });
+      expect(requests).toEqual(['alta', 'verificación']);
+      release.resolve();
+      await act(async () => {
+        expect(await creating).toMatchObject({ reconciled: true });
+        await deleting;
+      });
+      expect(requests).toEqual(['alta', 'verificación', 'borrado']);
+      expect(cached()).toEqual(repo.read());
+      expect(cached()?.transactions.map(({ id }) => id)).toEqual([record(20).id]);
+      expect(store.writes()).toBe(2);
+    },
+  );
+
+  it('converge si el borrado se aplica y luego la API devuelve HTTP 500', async () => {
+    const { execute, cached, repo } = await mount();
+    server.use(
+      http.delete(`${url}/:id`, async ({ request }) => {
+        expect((await createDispatcher(repo)(request)).ok).toBe(true);
+        return new Response(null, { status: 500 });
+      }),
+    );
+    await act(async () => {
+      expect(await execute({ kind: 'delete', id: record().id })).toMatchObject({
+        reconciled: true,
+      });
+    });
+    expect(cached()).toEqual(repo.read());
+    expect(cached()?.transactions).toEqual([]);
+  });
+
+  it('reconcilia un historial vacío tras un restablecimiento con respuesta truncada', async () => {
+    const { execute, hook, cached, repo } = await mount();
+    const plan = await hook.result.current.prepareReset();
+    server.use(
+      http.post(`${url}/reset`, async ({ request }) => {
+        expect((await createDispatcher(repo)(request)).ok).toBe(true);
+        return new Response('{', { status: 200 });
+      }),
+    );
+    await act(async () => {
+      expect(
+        await execute({ kind: 'reset', input: { ticket: plan.ticket, kind: 'empty' } }),
+      ).toMatchObject({ reconciled: true });
+    });
+    expect(cached()).toEqual(repo.read());
+    expect(cached()?.transactions).toEqual([]);
+  });
+
+  it('bloquea escrituras en cola si falla además la lectura de reconciliación', async () => {
+    const { execute, cached, hook, repo, runtime, store } = await mount();
+    const dispatch = createDispatcher(repo);
+    const reached = deferred();
+    const release = deferred();
+    let writes = 0;
+    server.use(
+      http.post(url, async ({ request }) => {
+        writes++;
+        reached.resolve();
+        await release.promise;
+        await dispatch(request);
+        return Response.error();
+      }),
+      http.get(url, () => new Response(null, { status: 500 })),
+    );
+    const first = execute({ kind: 'create', input: formInput() }).catch((error: unknown) => error);
+    await reached.promise;
+    const second = execute({ kind: 'create', input: formInput() }).catch((error: unknown) => error);
+    release.resolve();
+    await act(async () => {
+      const [failed, blocked] = await Promise.all([first, second]);
+      expect(failed).toMatchObject({ message: expect.stringContaining('sin confirmar') });
+      expect(blocked).toMatchObject({ message: expect.stringContaining('Revisa el historial') });
+    });
+    await waitFor(() => expect(hook.result.current.verification).toBe('uncertain'));
+    expect(runtime.client.getQueryState(historyKey)?.isInvalidated).toBe(true);
+    expect(cached()?.transactions).toHaveLength(1);
+    expect(repo.read().transactions).toHaveLength(2);
+    expect(store.writes()).toBe(1);
+    expect(writes).toBe(1);
+  });
+
+  it('conserva el historial reconciliado y exige revisión si el resultado no se identifica', async () => {
+    const { execute, cached, hook, repo, store } = await mount();
+    server.use(http.post(url, () => new Response(null, { status: 500 })));
+    await act(async () => {
+      await expect(execute({ kind: 'create', input: formInput() })).rejects.toThrow(
+        'Revisa los movimientos',
+      );
+    });
+    await waitFor(() => expect(hook.result.current.verification).toBe('review'));
+    expect(cached()).toEqual(repo.read());
+    expect(store.writes()).toBe(0);
+    await act(async () => {
+      await expect(execute({ kind: 'create', input: formInput() })).rejects.toThrow(
+        'Revisa el historial',
+      );
+    });
   });
 
   it('cancela un GET previo a la optimista y su respuesta anterior no sobrescribe la confirmación', async () => {

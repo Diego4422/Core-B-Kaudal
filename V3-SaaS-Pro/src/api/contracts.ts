@@ -34,6 +34,7 @@ export const createdSchema = z
 
 export const failureSchema = z.strictObject({
   ok: z.literal(false),
+  writeRejected: z.literal(true).optional(),
   error: z.strictObject({ code: z.string(), message: z.string() }),
 });
 

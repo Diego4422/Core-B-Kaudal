@@ -19,8 +19,12 @@ function send<T>(result: ApiResponse<T>, status = 200) {
     'route-not-found': 404,
     'invalid-request': 400,
     'simulated-http': 500,
+    'simulated-network': 503,
   };
-  return Response.json(result, { status: codes[result.error.code] ?? 500 });
+  const rejection = codes[result.error.code];
+  return Response.json(rejection ? { ...result, writeRejected: true } : result, {
+    status: rejection ?? 500,
+  });
 }
 
 function fail(code: string, message: string) {
@@ -67,7 +71,11 @@ export function createDispatcher(repo: Repository) {
     signal.throwIfAborted();
     if (mode === 'http')
       return fail('simulated-http', 'Error HTTP 500 simulado. El historial guardado se conservó.');
-    if (mode === 'network') return Response.error();
+    if (mode === 'network')
+      return fail(
+        'simulated-network',
+        'La petición de demostración se interrumpió antes de escribir.',
+      );
 
     if (path === endpoint && method === 'GET') return send({ ok: true, data: repo.read() });
     if (path === endpoint && method === 'POST') {

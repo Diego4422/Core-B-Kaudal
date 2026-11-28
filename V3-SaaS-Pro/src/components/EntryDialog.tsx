@@ -5,8 +5,9 @@ import { acceptsCategory, categories, categoryIds, typeLabels } from '../domain/
 import { getLocalTodayIso } from '../domain/dates';
 import { createFormSchema } from '../schemas/transaction.schema';
 import type { FormFields } from '../schemas/transaction.schema';
-import type { History, RawForm } from '../api/contracts';
+import type { RawForm } from '../api/contracts';
 import { mutationMessage } from '../hooks/useHistory';
+import type { WriteResult } from '../hooks/useHistory';
 import { Icon } from './Icon';
 import { Dialog } from './Dialog';
 import type { OpenDialog } from './Dialog';
@@ -14,12 +15,17 @@ import type { OpenDialog } from './Dialog';
 export function EntryDialog({
   trigger,
   close,
+  active,
+  writeBlocked,
+  onReview,
   add,
   onSuccess,
   now,
 }: OpenDialog & {
-  add: (input: RawForm) => Promise<History>;
-  onSuccess: (history: History) => void;
+  add: (input: RawForm) => Promise<WriteResult>;
+  onSuccess: (history: WriteResult) => void;
+  writeBlocked: boolean;
+  onReview?: () => void;
   now: () => Date;
 }) {
   const amount = useRef<HTMLInputElement>(null);
@@ -119,12 +125,13 @@ export function EntryDialog({
       close={close}
       initialFocus={amount}
       busy={isSubmitting}
+      active={active}
     >
       <form
         noValidate
         onSubmit={(event) => {
           event.preventDefault();
-          if (locked.current) return;
+          if (locked.current || writeBlocked) return;
           locked.current = true;
           void submit(event).finally(() => {
             if (!completed.current) locked.current = false;
@@ -198,6 +205,16 @@ export function EntryDialog({
           </p>
         )}
         <div className="dialog-actions">
+          {onReview && (
+            <button
+              type="button"
+              className="button secondary"
+              disabled={isSubmitting}
+              onClick={onReview}
+            >
+              Revisar historial
+            </button>
+          )}
           <button
             type="button"
             className="button secondary"
@@ -206,7 +223,7 @@ export function EntryDialog({
           >
             Cancelar
           </button>
-          <button type="submit" className="button primary" disabled={isSubmitting}>
+          <button type="submit" className="button primary" disabled={isSubmitting || writeBlocked}>
             Guardar movimiento
           </button>
         </div>

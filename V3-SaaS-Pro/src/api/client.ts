@@ -10,14 +10,15 @@ import {
 } from './contracts';
 import type { RawForm, ResetInput, Simulation } from './contracts';
 
-type Send = (request: Request) => Promise<Response>;
+export type Send = (request: Request) => Promise<Response>;
 
 export class ApiError extends Error {
   constructor(
-    readonly kind: 'http' | 'network' | 'invalid',
+    readonly kind: 'http' | 'network' | 'invalid' | 'transport',
     readonly code: string,
     message: string,
     readonly status?: number,
+    readonly writeRejected = false,
   ) {
     super(message);
     this.name = 'ApiError';
@@ -35,8 +36,8 @@ export function createApiClient(
     method: 'GET' | 'POST' | 'DELETE' = 'GET',
     body?: object,
     signal?: AbortSignal,
+    settings = simulation(),
   ): Promise<z.output<T>> {
-    const settings = simulation();
     const request = new Request(new URL(path, origin), {
       method,
       signal,
@@ -52,8 +53,21 @@ export function createApiClient(
     try {
       response = await send(request);
     } catch (error) {
-      if (signal?.aborted || (error instanceof Error && error.name === 'AbortError')) throw error;
+      if (
+        error instanceof ApiError ||
+        signal?.aborted ||
+        (error instanceof Error && error.name === 'AbortError')
+      )
+        throw error;
       throw new ApiError('network', 'network', 'La petición de demostración se interrumpió.');
+    }
+    if (response.headers.get('Content-Type')?.includes('text/html')) {
+      throw new ApiError(
+        'transport',
+        'unexpected-html',
+        'El transporte local devolvió una página en vez del historial. Vuelve a consultar.',
+        response.status,
+      );
     }
     if (response.type === 'error') {
       throw new ApiError('network', 'network', 'La petición de demostración se interrumpió.');
@@ -68,12 +82,14 @@ export function createApiClient(
 
     if (!response.ok) {
       const parsed = failureSchema.safeParse(payload);
+      const code = parsed.data?.error.code ?? 'http';
       throw new ApiError(
-        'http',
-        parsed.data?.error.code ?? 'http',
+        code === 'simulated-network' && parsed.data?.writeRejected ? 'network' : 'http',
+        code,
         parsed.data?.error.message ??
           `La API de demostración respondió con HTTP ${response.status}.`,
         response.status,
+        parsed.data?.writeRejected === true,
       );
     }
 
@@ -91,6 +107,8 @@ export function createApiClient(
 
   return {
     list: (signal?: AbortSignal) => call(endpoint, historySchema, 'GET', undefined, signal),
+    reconcile: (signal?: AbortSignal) =>
+      call(endpoint, historySchema, 'GET', undefined, signal, normalSimulation),
     create: (input: RawForm) => call(endpoint, createdSchema, 'POST', input),
     remove: (id: string) => call(`${endpoint}/${encodeURIComponent(id)}`, historySchema, 'DELETE'),
     prepareReset: () => call(`${endpoint}/reset-plan`, resetTicketSchema),

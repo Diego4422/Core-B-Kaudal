@@ -59,7 +59,11 @@ describe('Contrato HTTP compartido y persistencia', () => {
       code: 'simulated-http',
     });
     runtime.preferences.getState().setSimulation({ mode: 'network', latency: false });
-    await expect(runtime.api.list()).rejects.toMatchObject({ kind: 'network', code: 'network' });
+    await expect(runtime.api.list()).rejects.toMatchObject({
+      kind: 'network',
+      code: 'simulated-network',
+      writeRejected: true,
+    });
     runtime.preferences.getState().setSimulation({ mode: 'normal', latency: false });
     expect((await runtime.api.list()).transactions).toEqual([]);
 

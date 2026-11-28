@@ -10,11 +10,15 @@ export function ConfirmDialog({
   description,
   label,
   apply,
+  writeBlocked,
+  onReview,
 }: OpenDialog & {
   title: string;
   description: string;
   label: string;
   apply: () => Promise<void>;
+  writeBlocked: boolean;
+  onReview?: () => void;
 }) {
   const cancel = useRef<HTMLButtonElement>(null);
   const locked = useRef(false);
@@ -22,7 +26,7 @@ export function ConfirmDialog({
   const [error, setError] = useState('');
 
   async function commit() {
-    if (locked.current) return;
+    if (locked.current || writeBlocked) return;
     locked.current = true;
     setBusy(true);
     setError('');
@@ -55,6 +59,11 @@ export function ConfirmDialog({
         </p>
       )}
       <div className="dialog-actions">
+        {onReview && (
+          <button type="button" className="button secondary" disabled={busy} onClick={onReview}>
+            Revisar historial
+          </button>
+        )}
         <button
           type="button"
           ref={cancel}
@@ -67,7 +76,7 @@ export function ConfirmDialog({
         <button
           type="button"
           className="button primary"
-          disabled={busy}
+          disabled={busy || writeBlocked}
           onClick={() => void commit()}
         >
           {label}
