@@ -10,9 +10,9 @@
 
 | Versión | Funciones y tecnologías | Alcance curricular | URL pública |
 | --- | --- | --- | --- |
-| [Kaudal Control V1](V1-Core-TS/README.md) | Registro, balance, búsqueda y filtros, almacenamiento local y validaciones. TypeScript, Zod y Vitest. | Semanas 13–16 | Pendiente · V1 |
-| [Kaudal Dashboard V2](V2-React-App/README.md) | Dashboard, periodos, gráficos SVG accesibles, formularios y protecciones de historial. React, TypeScript, Zod y React Testing Library. | Semanas 17–20 | Pendiente · V2 |
-| [Kaudal Advanced V3](V3-SaaS-Pro/README.md) | API simulada, operaciones optimistas serializadas, reconciliación de respuestas inciertas, preferencias locales y panel de fallos. Zustand, TanStack Query, React Hook Form, Zod y MSW. | Semanas 21–24 | Pendiente · V3 |
+| [Kaudal Control V1](V1-Core-TS/README.md) | Registro, balance, búsqueda y filtros, almacenamiento local y validaciones. TypeScript, Zod y Vitest. | Semanas 13–16 | [Ver demo](https://kaudal-control.pages.dev/) |
+| [Kaudal Dashboard V2](V2-React-App/README.md) | Dashboard, periodos, gráficos SVG accesibles, formularios y protecciones de historial. React, TypeScript, Zod y React Testing Library. | Semanas 17–20 | [Ver demo](https://kaudal-dashboard.pages.dev/) |
+| [Kaudal Advanced V3](V3-SaaS-Pro/README.md) | API simulada, operaciones optimistas serializadas, reconciliación de respuestas inciertas, preferencias locales y panel de fallos. Zustand, TanStack Query, React Hook Form, Zod y MSW. | Semanas 21–24 | [Ver demo](https://core-b-kaudal.pages.dev/) |
 
 Capturas reales en [V1 escritorio](Auditorias/V1/kaudal-1440.png), [V1 móvil](Auditorias/V1/kaudal-390.png), [V2 escritorio](Auditorias/V2/Cierre-021-C/kaudal-v2-graficos-1440.png), [V2 móvil](Auditorias/V2/Cierre-021-C/kaudal-v2-graficos-390.png) y [V3 móvil](Auditorias/V3/kaudal-v3-390.png). La revisión de un resultado incierto se documenta en la [captura de recuperación](Auditorias/V3/Cierre-022-C/historial-recuperado.png).
 
